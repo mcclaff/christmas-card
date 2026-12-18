@@ -48,3 +48,7 @@ The face crop needs Python 3 with `mediapipe`, `opencv-python-headless` and `pil
 ## Ground rules
 
 The song plays in YouTube's own player, which stays visible on the page. The skill never downloads or re-hosts music. The performers are cartoons, not the artists. Songs belong to their writers and labels, except Jingle Bells and Silent Night, which are in the public domain.
+
+## License
+
+The code and docs are under the MIT License: see `LICENSE`. The license does not cover the songs, which belong to their writers and labels.
