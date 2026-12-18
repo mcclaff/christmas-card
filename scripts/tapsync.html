@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap along: find the beat of a YouTube video</title>
+<!-- Open this file in a browser (python3 -m http.server, then localhost:8000/tapsync.html).
+     Play the video and tap Space on every beat for 20 to 30 seconds, from a downbeat (beat 1).
+     Press a number key at the start of each section. It fits a straight line to the taps and
+     gives bpm, offset and sections for cards.json. -->
+<style>
+:root{color-scheme:dark;--bg:#14382a;--ink:#fff3dc;--mute:#bcd0c0;--acc:#f4c84f;--deep:#0e2a1f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:30px;margin:0 0 8px}
+p,li{max-width:68ch}
+label{display:block;color:var(--mute);margin:16px 0 4px}
+input{font:inherit;color:var(--ink);background:var(--deep);border:0;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+button{font:inherit;border:0;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer;background:var(--deep);color:var(--ink)}
+.go{background:var(--acc);color:#2a1215;font-weight:700}
+#player{width:min(100%,480px);aspect-ratio:16/9;margin:16px 0;background:#000;border-radius:10px;overflow:hidden}
+#player iframe{width:100%;height:100%;border:0;display:block}
+#pad{display:grid;place-items:center;height:120px;border-radius:12px;background:var(--deep);font-size:22px;font-weight:700;user-select:none;touch-action:manipulation;cursor:pointer;margin:12px 0}
+#pad.hit{background:var(--acc);color:#2a1215}
+pre{background:var(--deep);padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tap along</h1>
+  <p>Find the tempo and the first downbeat of the recording, so the card moves on the beat.</p>
+  <label for="vid">YouTube link or video ID</label>
+  <div class="row"><input id="vid" placeholder="https://www.youtube.com/watch?v=..."><button class="go" id="load" type="button">Load</button></div>
+  <div id="player"><div id="embed"></div></div>
+  <ol>
+    <li>Play the video. Start tapping on a downbeat: beat 1 of a bar.</li>
+    <li>Tap Space (or the pad) on every beat for 20 to 30 seconds. A missed beat is fine.</li>
+    <li>At the start of each section, press its number: 1 intro, 2 verse, 3 chorus, 4 bridge, 5 outro.</li>
+  </ol>
+  <div id="pad" role="button" tabindex="0">Tap on the beat</div>
+  <div class="row"><button id="undo" type="button">Clear taps</button><span id="count">0 taps</span></div>
+  <pre id="out" aria-live="polite">The result shows here after 8 taps.</pre>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = { 1: 'intro', 2: 'verse', 3: 'chorus', 4: 'bridge', 5: 'outro' };
+let player = null, taps = [], marks = [];
+function idOf(s) { const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : s.trim(); }
+function load() {
+  const id = idOf($('vid').value); if (!id) return;
+  taps = []; marks = []; show();
+  if (player) return player.loadVideoById(id);
+  const go = () => { player = new YT.Player('embed', { videoId: id, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0 } }); };
+  if (window.YT && YT.Player) return go();
+  window.onYouTubeIframeAPIReady = go;
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.body.appendChild(s);
+}
+const t = () => player && player.getCurrentTime ? player.getCurrentTime() : null;
+function tap() {
+  const x = t(); if (x == null) return;
+  taps.push(x); $('pad').classList.add('hit'); setTimeout(() => $('pad').classList.remove('hit'), 80); show();
+}
+// Fit time = offset + n * period, where n counts beats from the first tap. Missed taps skip a beat number.
+function fit() {
+  if (taps.length < 8) return null;
+  const d = taps.slice(1).map((x, i) => x - taps[i]).filter(v => v > .2 && v < 2).sort((a, b) => a - b);
+  let period = d[Math.floor(d.length / 2)];
+  for (let pass = 0; pass < 3; pass++) {
+    const n = taps.map(x => Math.round((x - taps[0]) / period));
+    const N = n.length, sx = n.reduce((a, b) => a + b, 0), sy = taps.reduce((a, b) => a + b, 0);
+    const sxx = n.reduce((a, b) => a + b * b, 0), sxy = n.reduce((a, b, i) => a + b * taps[i], 0);
+    period = (N * sxy - sx * sy) / (N * sxx - sx * sx);
+    var off = (sy - period * sx) / N, res = taps.map((x, i) => x - (off + period * n[i]));
+  }
+  const rms = Math.sqrt(res.reduce((a, b) => a + b * b, 0) / res.length);
+  return { bpm: 60 / period, offset: off, rms };
+}
+function show() {
+  $('count').textContent = `${taps.length} taps`;
+  const f = fit();
+  if (!f) { $('out').textContent = 'The result shows here after 8 taps.'; return; }
+  const secs = marks.map(([x, k]) => [+x.toFixed(2), NAMES[k]]);
+  $('out').textContent = `"bpm": ${f.bpm.toFixed(2)},\n"offset": ${f.offset.toFixed(3)},\n"sections": ${JSON.stringify(secs)}\n\nTaps are ${Math.round(f.rms * 1000)} ms from the line on average.` +
+    (f.rms > .05 ? ' That is loose: clear the taps and try again, or tap for longer.' : ' That is tight enough.');
+}
+$('load').onclick = load;
+$('vid').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+$('pad').addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+$('undo').onclick = () => { taps = []; marks = []; show(); };
+addEventListener('keydown', e => {
+  if (e.target.id === 'vid') return;
+  if (e.key === ' ') { e.preventDefault(); tap(); }
+  if (NAMES[e.key]) { const x = t(); if (x != null) { marks.push([x, e.key]); show(); } }
+});
+</script>
+</body>
+</html>

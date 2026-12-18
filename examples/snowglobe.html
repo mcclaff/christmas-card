@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Merry Christmas Sam! · Shake It Off</title>
+<meta name="description" content="A Christmas card: a snow globe with a singer and two backup dancers. Press play.">
+<meta property="og:title" content="Merry Christmas Sam!">
+<meta property="og:description" content="Press play. Shake the snow globe.">
+<!-- deslop-allow centred: a greeting card sets its words on the centre line -->
+<!-- deslop-allow gradients: the mirror ball throws spots of light, bright in the middle and soft at the edge -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#9b1b30;--ink:#fff8f0;--gold:#f0c75e;--deep:#5e0f1d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.stage{position:relative;height:100svh;min-height:300px;overflow:hidden}
+#scene{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#scene [role=button]{outline:none}
+#scene [role=button]:focus-visible{stroke:#fff;stroke-width:2.5;stroke-dasharray:5 4}
+.top,.bottom{position:absolute;left:0;right:0;padding:0 16px;text-align:center;pointer-events:none}
+.top{top:0;padding-top:max(14px,env(safe-area-inset-top))}
+.bottom{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.stage.wide .top,.stage.wide .bottom{right:auto;width:var(--band);text-align:left;padding-left:clamp(20px,3vw,48px)}
+.stage.wide .top{padding-top:clamp(20px,4vh,44px)}
+.stage.wide .bottom{padding-bottom:clamp(20px,4vh,44px)}
+h1{font:700 clamp(42px,12vw,56px)/1.05 Caveat,"Comic Sans MS",cursive;margin:0}
+.stage.wide h1{font-size:clamp(48px,4.6vw,72px)}
+#hint{margin:0;font-size:16px;min-height:24px}
+#from{font:700 30px/1.1 Caveat,"Comic Sans MS",cursive;margin:0 0 6px}
+#play{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;background:var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 5px 0 var(--deep)}
+#play svg{width:36px;height:36px;margin-left:7px}
+#play[hidden]{display:none}
+.below{max-width:480px;margin:0 auto;padding:calc(100lvh - 100svh + 36px) 16px 48px;text-align:center}
+#vhint{margin:0 0 12px;font-size:16px}
+#player{width:min(100%,356px);height:200px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+#player iframe{display:block;border:0;width:100%;height:100%}
+#player[hidden],#spotify[hidden],#vhint[hidden]{display:none}
+#spotify{display:inline-block;color:var(--ink);font-weight:600;padding:12px 4px;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 400 470" role="group" aria-label="A snow globe. Inside, a singer sings and two backup dancers with reindeer antlers dance in the snow and glitter, under a mirror ball and coloured spotlights.">
+      <defs>
+        <clipPath id="glass"><circle cx="200" cy="190" r="164"/></clipPath>
+        <pattern id="candy" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="8" fill="#fff"/><rect width="8" height="4" fill="#d42a3c"/>
+        </pattern>
+      </defs>
+      <g id="globe">
+        <circle cx="200" cy="190" r="168" fill="#1b3d5f"/>
+        <g clip-path="url(#glass)">
+          <g id="stars"></g>
+          <line id="shoot" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0"/>
+          <g id="beams" fill="#fff" opacity=".12">
+            <path id="beamL" d="M86 26 L104 26 L230 306 L174 306 Z"/>
+            <path id="beamR" d="M296 26 L314 26 L226 306 L170 306 Z"/>
+          </g>
+          <path d="M20 300 Q110 280 200 290 T380 300 L380 380 L20 380 Z" fill="#f2f6fb"/>
+          <path d="M20 300 Q110 280 200 290 T380 300" fill="none" stroke="#c9d6e6" stroke-width="3"/>
+          <g id="spots" style="mix-blend-mode:screen"></g>
+          <g id="snowBack" fill="#fff" opacity=".75"></g>
+          <g id="cast"></g>
+          <path id="heart" d="M0 6 C-14 -4 -9 -16 0 -9 C9 -16 14 -4 0 6 Z" fill="#ff5fa2" opacity="0"/>
+          <g id="snow" fill="#fff"></g>
+          <g id="glitter"></g>
+          <g id="confetti"></g>
+          <g id="ball">
+            <line x1="200" y1="22" x2="200" y2="36" stroke="#c9d6e6" stroke-width="1.5"/>
+            <circle cx="200" cy="50" r="15" fill="#8f9bb0"/>
+            <circle cx="200" cy="48" r="26" fill="transparent" role="button" tabindex="0" aria-label="The mirror ball: lights on"/>
+            <g id="facets" stroke="#5d6a80" stroke-width="1" fill="none"></g>
+            <g id="glints" fill="#fff"></g>
+          </g>
+        </g>
+        <circle cx="200" cy="190" r="167" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/>
+        <path d="M70 140 A135 135 0 0 1 150 52" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="8" stroke-linecap="round"/>
+        <path d="M66 172 A140 140 0 0 1 68 158" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="8" stroke-linecap="round"/>
+        <path d="M66 338 Q200 322 334 338 L356 432 Q200 454 44 432 Z" fill="#0e5a3a"/>
+        <path d="M66 338 Q200 322 334 338 Q200 356 66 338 Z" fill="#0a4029"/>
+        <g id="baseLights"></g>
+        <rect x="128" y="376" width="144" height="38" rx="6" fill="#f0c75e"/>
+        <text x="200" y="403" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="25" fill="#4a2c0c">Christmas 2026</text>
+      </g>
+    </svg>
+    <div class="top"><h1>Merry Christmas<span id="to"> Sam</span>!</h1></div>
+    <div class="bottom"><p id="from" hidden></p><p id="hint">Press play. Then tap the globe or a dancer.</p></div>
+    <button id="play" type="button" aria-label="Play Shake It Off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L21 12 L5 21 Z" fill="#9b1b30"/></svg>
+    </button>
+  </section>
+  <section class="below">
+    <p id="vhint">The song plays from this video.</p>
+    <div id="player"><div id="embed"></div></div>
+    <a id="spotify" href="https://www.youtube.com/watch?v=nOc68bLYe90" target="_blank" rel="noopener" hidden>Listen to Shake It Off on YouTube</a>
+  </section>
+</main>
+<script>
+/*COMMON*/
+{
+const SKIN = { left: '#f1c7a8', middle: '#eab091', right: '#e9b393' };
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+
+// One standing performer, feet at (0,0). Arms and legs get ids for the animation.
+function performer(o) {
+  const s = o.skin;
+  const arm = side => `
+    <g id="${o.id}-arm${side}" transform="translate(${side === 'L' ? -16 : 16} -98)">
+      <line y2="24" stroke="${o.sleeve || s}" stroke-width="9.5" stroke-linecap="round"/>
+      <g id="${o.id}-fore${side}" transform="translate(0 24)">
+        <line y2="21" stroke="${s}" stroke-width="8" stroke-linecap="round"/>
+        ${o.mic && side === 'R' ? '<rect x="-2.6" y="16" width="5.2" height="18" rx="2" fill="#2b2b33"/><circle cy="37" r="5" fill="#9aa3ad"/>' : ''}
+        <circle cy="22" r="5.2" fill="${s}"/>
+      </g>
+    </g>`;
+  const legs = o.kind === 'star'
+    ? `<g id="${o.id}-legL"><rect x="-11.5" y="-58" width="9" height="54" rx="4" fill="${s}"/><path d="M-12.5 -27 h11 v23 q8 1 6 5 h-17 z" fill="#f5f5f7"/></g>
+       <g id="${o.id}-legR"><rect x="2.5" y="-58" width="9" height="54" rx="4" fill="${s}"/><path d="M1.5 -27 h11 v23 q8 1 6 5 h-17 z" fill="#f5f5f7"/></g>`
+    : `<g id="${o.id}-legL"><rect x="-11.5" y="-58" width="9" height="54" rx="3" fill="url(#candy)"/><path d="M-13 -6 h12 v6 h-15 q-6 0 -5 -7 q2 3 8 1z" fill="#1c6b43"/></g>
+       <g id="${o.id}-legR"><rect x="2.5" y="-58" width="9" height="54" rx="3" fill="url(#candy)"/><path d="M1 -6 h12 q1 1 0 4 q4 1 6 -4 q2 7 -5 7 h-13z" fill="#1c6b43"/></g>`;
+  const body = o.kind === 'star'
+    ? `<path d="M-17 -101 Q0 -106 17 -101 L13 -66 L26 -39 Q0 -33 -26 -39 L-13 -66 Z" fill="#c8102e"/>
+       <path d="M-27 -41 Q0 -34 27 -41 L28 -34 Q0 -27 -28 -34 Z" fill="#fff"/>
+       <g id="${o.id}-sparkle" fill="#ffe7a8">${[[-8,-90],[6,-82],[-4,-72],[10,-58],[-12,-52],[2,-46],[16,-47]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')}</g>`
+    : `<path d="M-16 -100 Q0 -104 16 -100 L15 -60 L19 -50 L11 -54 L6 -48 L0 -54 L-6 -48 L-11 -54 L-19 -50 L-15 -60 Z" fill="#1f7a4d"/>
+       <rect x="-15" y="-68" width="30" height="5" fill="#13281c"/><rect x="-4" y="-69" width="8" height="7" rx="1" fill="none" stroke="#f0c75e" stroke-width="2"/>`;
+  const box = headBox(o.head, o.face);
+  const antlers = o.antlers ? (() => {
+    const y = box.top + box.h * 0.16, w = box.w * 0.22;
+    const one = m => `<path d="M${m*w} ${y} C${m*(w+6)} ${y-12} ${m*(w+10)} ${y-20} ${m*(w+18)} ${y-30} M${m*(w+5)} ${y-11} L${m*(w+17)} ${y-12} M${m*(w+11)} ${y-21} L${m*(w+7)} ${y-32}" fill="none" stroke="#7a4a25" stroke-width="4.5" stroke-linecap="round"/>`;
+    return one(-1) + one(1);
+  })() : '';
+  return `
+  <g id="${o.id}" transform="translate(${o.x} ${o.y}) scale(${o.scale})">
+    <rect x="-32" y="-178" width="64" height="182" fill="transparent" role="button" tabindex="0" aria-label="${o.label}: spin"/>
+    <ellipse id="${o.id}-shadow" rx="24" ry="5" fill="#9fb3c8" opacity=".6"/>
+    <g id="${o.id}-body">
+      <g id="${o.id}-legs">${legs}</g>
+      <g id="${o.id}-torso">
+        ${body}
+        <rect x="-4.5" y="-113" width="9" height="16" fill="${s}"/>
+        ${arm('L')}
+        ${o.mic ? '' : arm('R')}
+        <g id="${o.id}-head" transform="translate(0 -106)">${antlers}${headImg(o.head, o.face)}</g>
+        ${o.mic ? arm('R') : ''}
+      </g>
+    </g>
+  </g>`;
+}
+
+const cast = [
+  { id: 'dA', label: 'The dancer on the left', head: 'middle', skin: SKIN.middle, x: 98, y: 300, scale: 1.12, face: 54, sleeve: '#17643f', antlers: true },
+  { id: 'dB', label: 'The dancer on the right', head: 'right',  skin: SKIN.right,  x: 302, y: 300, scale: 1.12, face: 54, sleeve: '#17643f', antlers: true },
+  { id: 'T',  label: 'Singer', head: 'left',   skin: SKIN.left,   x: 200, y: 312, scale: 1.3,   face: 54, kind: 'star', mic: true }
+];
+$('cast').innerHTML = cast.map(performer).join('');
+$('stars').innerHTML = Array.from({ length: 16 }, () => `<circle cx="${rnd(50, 350).toFixed(0)}" cy="${rnd(40, 200).toFixed(0)}" r="${rnd(.8, 1.8).toFixed(1)}" fill="#fff" opacity=".7"/>`).join('');
+
+const el = {};
+for (const c of cast) for (const p of ['body', 'legs', 'legL', 'legR', 'torso', 'head', 'shadow', 'armL', 'armR', 'foreL', 'foreR']) el[c.id + p] = $(c.id + '-' + p);
+const sparkles = [...$('T-sparkle').children];
+
+// ---- Choreography -----------------------------------------------------------
+// Shake It Off (Taylor's Version), charted from its sound and its synced lyrics:
+// 160 BPM, beat 0 at 0.00 s, bars on beats 0, 4, 8. Each section is a run of
+// 8-count lines, and each move lands on its beat, the way a dance is counted.
+const BPM = 160;
+const SECTIONS = [[0, 'intro'], [16, 'verse'], [80, 'pre'], [112, 'chorus'], [176, 'verse'], [240, 'pre'],
+  [272, 'chorus'], [336, 'post'], [368, 'bridge'], [440, 'chorus'], [504, 'post'], [568, 'end']];
+const BURSTS = [112, 272, 440, 568], HEARTS = [172, 332, 500];
+// Start of each sung line, in seconds. The singer lifts the mic while she sings.
+const LINES = [5.28, 8.04, 10.78, 14.14, 16.75, 19.99, 22.9, 26.35, 29.15, 31.41, 34.03, 37.26,
+  41.96, 45.26, 47.81, 51.37, 54, 57.2, 60.17, 62.68, 64.67, 68.13, 71.02, 74.28, 76.56, 79.75, 82.96, 86.41,
+  89.06, 91.59, 94.47, 97.36, 101.83, 104.64, 107.8, 110.79, 113.94, 116.99, 119.64, 122.98,
+  126.12, 128.36, 131.25, 134.46, 138.62, 140.46, 143.63, 145.53, 150.14, 152.61, 155.8, 158.42, 160.62, 163.23,
+  165.09, 168.09, 170.97, 173.76, 176.61, 179.54, 183.04, 185.77, 188.9, 191.08, 193.71, 197.19, 200.47, 203.05, 205.89, 209.19];
+const MMS = [10.78, 14.14, 22.9, 26.35, 71.02, 74.28, 82.96, 86.41];   // lines that end "mm-mm"
+const BOUNCE = { intro: 2, verse: 3, pre: 3, chorus: 4.5, post: 4.5, bridge: 3.5, end: 0 };
+const within = (s, a, b) => s >= a && s < b;
+function locate(beat) {
+  let i = 0;
+  while (i + 1 < SECTIONS.length && beat >= SECTIONS[i + 1][0]) i++;
+  const start = SECTIONS[i][0], lb = beat - start, line = Math.floor(lb / 8);
+  return { name: SECTIONS[i][1], start, end: (SECTIONS[i + 1] || [1e9])[0], line, lbl: lb - line * 8 };
+}
+function singing(s) {
+  for (let i = LINES.length - 1; i >= 0; i--) if (s >= LINES[i] - .25) return s < Math.min(LINES[i + 1] || 211.5, LINES[i] + 3.6);
+  return false;
+}
+
+// Arms are set by where the hand goes: [angle from the shoulder, distance].
+// Angle 0 hangs down, 90 points out to the side, 180 points up, below 0 crosses the body.
+const D = Math.PI / 180, SHX = -16, SHY = -98, A1 = 24, A2 = 22;
+const hand = (x, y) => [Math.atan2(-(x - SHX), y - SHY) / D, Math.hypot(x - SHX, y - SHY)];
+const DOWN = [12, 43], HIP = hand(-14, -62), OPEN = hand(-24, -80), CLAP = hand(-3, -80),
+  SNAP_A = hand(-36, -104), SNAP_B = hand(-34, -116), UP = [176, 44], V = [148, 44], POINT = [100, 45],
+  PUNCH = [170, 37], LOW = [17, 44], BRUSH_IN = hand(13, -97), BRUSH_OUT = hand(-40, -70),
+  TEMPLE = hand(-30, -138), HEART = hand(-6, -86), TALK = [76, 36];
+// Two-bone reach: upper arm and forearm angles that put the hand on target, elbow out
+function ik([phi, d]) {
+  d = clamp(d, 6, A1 + A2 - .5);
+  const al = Math.acos(clamp((A1 * A1 + d * d - A2 * A2) / (2 * A1 * d), -1, 1)) / D;
+  const u = Math.sin((phi + al) * D) > Math.sin((phi - al) * D) ? phi + al : phi - al;
+  const ex = -A1 * Math.sin(u * D), ey = A1 * Math.cos(u * D);
+  const tx = -d * Math.sin(phi * D), ty = d * Math.cos(phi * D);
+  return [u, Math.atan2(-(tx - ex), ty - ey) / D - u];
+}
+// kL and kR kick a leg out to the side (degrees); lL and lR lift a knee (0 to 1)
+const KEYS = ['x', 'dip', 'jump', 'sway', 'spin', 'nod', 'kL', 'kR', 'lL', 'lR'];
+const P = (L, R, o) => Object.assign({ L, R: R || L, x: 0, dip: 0, jump: 0, sway: 0, spin: 1, nod: 0, kL: 0, kR: 0, lL: 0, lR: 0 }, o);
+function mixP(a, b, k) {
+  const o = { L: [lerp(a.L[0], b.L[0], k), lerp(a.L[1], b.L[1], k)], R: [lerp(a.R[0], b.R[0], k), lerp(a.R[1], b.R[1], k)] };
+  for (const key of KEYS) o[key] = lerp(a[key], b[key], k);
+  return o;
+}
+const mirrorP = p => Object.assign({}, p, { L: p.R, R: p.L, x: -p.x, sway: -p.sway, nod: -p.nod, kL: p.kR, kR: p.kL, lL: p.lR, lR: p.lL });
+// Move late in the beat and land on it
+const land = f => smooth(clamp((f - .4) / .6, 0, 1));
+function onBeats(keys, lbl) {
+  const i = Math.floor(lbl), n = keys.length;
+  return mixP(keys[i % n], keys[(i + 1) % n], land(lbl - i));
+}
+const hop = (lbl, h = 15, len = 1.3) => lbl < len ? h * Math.sin(Math.PI * lbl / len) : 0;
+const eighths = lbl => 4 + 3 * Math.exp(-((lbl * 2) % 1) * 6);
+const shimmy = lbl => [[45 + 12 * Math.sin(8 * Math.PI * lbl), 21], [45 - 12 * Math.sin(8 * Math.PI * lbl), 21]];
+const ramp = (lbl, a, len) => smooth(clamp((lbl - a) / len, 0, 1));
+
+// Which time this section comes round: 0 for the first chorus, 1 for the second...
+const nth = w => SECTIONS.filter(([b, n]) => n === w.name && b < w.start).length;
+const T_ARMS = [90, 44], LOW_V = [42, 44], LINK = [84, 42];
+// Kick line: arms out to link up, a high kick on each beat, the legs in turn.
+// The leg rises through the last third of the beat before and peaks on the beat.
+function kickLine(lbl) {
+  const ph = (lbl + .3) % 1, b = Math.floor(lbl + .3), k = 64 * (ph < .3 ? smooth(ph / .3) : 1 - smooth(clamp((ph - .3) / .5, 0, 1)));
+  return P(LINK, LINK, b % 2 ? { kR: k, sway: -3 * k / 64, dip: 2 } : { kL: k, sway: 3 * k / 64, dip: 2 });
+}
+// Grapevine: step across four counts, tap a knee up and clap, then back the other way
+function grapevine(lbl) {
+  const b = Math.floor(lbl), f = lbl - b, tap = b % 4 === 3 ? Math.sin(Math.PI * clamp(f / .8, 0, 1)) : 0;
+  const p = onBeats([P(OPEN), P(HIP), P(OPEN), P(CLAP), P(OPEN), P(HIP), P(OPEN), P(CLAP)], lbl);
+  p.x = 11 * Math.cos(Math.PI * lbl / 4); p.dip = 3 * Math.exp(-f * 6);
+  if (b < 4) p.lR = .85 * tap; else p.lL = .85 * tap;
+  return p;
+}
+// Charleston: a knee up on every beat, arms swinging the other way
+const CHARLESTON = [P(LOW, BRUSH_IN, { lL: .9, sway: -4 }), P(BRUSH_IN, LOW, { lR: .9, sway: 4 })];
+// Cheer: V, touchdown, T, touchdown, low V, V, punches, with hops on 1 and 5
+const CHEER = [P(V), P(UP), P(T_ARMS, T_ARMS, { lL: .8 }), P(UP), P(LOW_V), P(V), P(PUNCH, HIP), P(HIP, PUNCH, { lR: .8 })];
+// The wave runs along the line: each one starts half a beat after the one on their left
+function wave(lbl, order) {
+  const ph = ((lbl - order * .5) % 4 + 4) % 4, up = ph < 2 ? Math.sin(Math.PI * ph / 2) : 0;
+  return P([lerp(22, 172, up), 44], [lerp(22, 172, up), 44], { dip: 5 * (1 - up), jump: 5 * up });
+}
+// Hip bump towards the middle on 2, 4, 6 and 8
+function hipBump(lbl) {
+  const b = Math.floor(lbl), f = lbl - b, k = b % 2 ? Math.exp(-f * 5) : 0;
+  return P(HIP, HIP, { x: 7 * k, sway: -9 * k, dip: 2 });
+}
+// Robot: hold each shape, then snap to the next one at the end of the beat
+const ROBOT = [P([90, 30], [12, 40]), P([150, 32], [90, 30]), P([60, 34], [130, 30]), P([90, 30]),
+  P([170, 40], [12, 40]), P([12, 40], [170, 40]), P([120, 30], [60, 30]), P([60, 30], [120, 30])];
+const ROBOT_NOD = [0, 8, -8, 0, 8, -8, 0, 0];
+function robot(lbl) {
+  const i = Math.floor(lbl), k = smooth(clamp((lbl - i - .82) / .18, 0, 1));
+  const p = mixP(ROBOT[i % 8], ROBOT[(i + 1) % 8], k);
+  p.nod = lerp(ROBOT_NOD[i % 8], ROBOT_NOD[(i + 1) % 8], k);
+  return p;
+}
+
+const GROOVE = [P(SNAP_A, SNAP_A, { x: -5 }), P(SNAP_B, SNAP_B, { x: -5 }), P(SNAP_A, SNAP_A, { x: 5 }), P(SNAP_B, SNAP_B, { x: 5 })];
+const BRUSH = [P(HIP, BRUSH_IN, { sway: -5, lR: .45 }), P(HIP, BRUSH_OUT, { sway: 3 }), P(HIP), P(HIP),
+  P(BRUSH_IN, HIP, { sway: 5, lL: .45 }), P(BRUSH_OUT, HIP, { sway: -3 }), P(HIP), P(HIP)];
+// What kind of line: chorus lines go players, haters, shake, shake-it-off;
+// post-chorus lines go shake-it-off, then "I, I, I" lines.
+function lineType(w) {
+  if (w.name === 'chorus') return ['players', 'haters', 'shake', 'brush'][w.line % 4];
+  if (w.name === 'post') return w.line % 4 ? 'iii' : 'brush';
+  return w.name;
+}
+
+function dancerMove(w, s, id) {
+  const { line, lbl } = w, type = lineType(w), lines = Math.round((w.end - w.start) / 8);
+  const nextType = w.line + 1 < lines ? lineType(Object.assign({}, w, { line: w.line + 1 })) : null;
+  switch (type) {
+    case 'intro': return line === 1 ? onBeats(CHARLESTON, lbl) : onBeats(GROOVE, lbl);
+    case 'verse':
+      if (nth(w) === 1 && line % 2 === 0) return grapevine(lbl);                  // second verse: grapevines
+      return onBeats([P(OPEN, OPEN, { x: -6 }), P(CLAP, CLAP, { x: -6 }), P(OPEN, OPEN, { x: 6 }), P(CLAP, CLAP, { x: 6 })], lbl);
+    case 'pre': {
+      if (line === 0) {                       // "But I keep cruisin'": rolling arms
+        const th = 2 * Math.PI * lbl, c = Math.cos(th) * 7, d = Math.sin(th) * 7;
+        return P(hand(-5 + c, -84 + d), hand(-5 - c, -84 - d), { sway: 7 * Math.sin(Math.PI * lbl / 2), x: 4 * Math.sin(Math.PI * lbl / 2) });
+      }
+      if (line === 1) return onBeats([P(PUNCH, HIP), P(HIP, PUNCH)], lbl);     // "Can't stop, won't stop"
+      if (line === 2) return onBeats([P(HIP, TEMPLE), P(HIP, TEMPLE), P(HIP, TEMPLE), P(HIP, TEMPLE),
+        P(TEMPLE), P(TEMPLE), P(TEMPLE), P(TEMPLE)], lbl);                       // "music in my mind"
+      const up = [lerp(15, 148, ramp(lbl, 0, 6)), 44];                            // "gonna be alright": rise, then crouch
+      return mixP(P(up), P(DOWN, DOWN, { dip: 9 }), ramp(lbl, 6, 1.5));
+    }
+    case 'players': {
+      if (nth(w) === 2) { const p = onBeats(CHEER, lbl); p.jump = hop(lbl % 4, 14); return p; }   // last chorus: a cheer
+      const p = onBeats([P(V), P(V), P(POINT, HIP), P(HIP, POINT), P(PUNCH, HIP), P(HIP, PUNCH), P(PUNCH, HIP), P(HIP, PUNCH)], lbl);
+      p.jump = hop(lbl); return p;
+    }
+    case 'haters': if (nth(w) > 0) return kickLine(lbl);                                 // later choruses: a kick line
+      return onBeats([P(HIP, HIP, { x: -5 }), P(HIP, HIP, { x: 5 }), P(HIP, HIP, { x: -5 }), P(HIP, HIP, { x: 5 }),
+      P(LOW, HIP, { dip: 4 }), P(HIP, LOW, { dip: 4 }), P(LOW, HIP, { dip: 4 }), P(HIP, LOW, { dip: 4 })], lbl);
+    case 'shake': {
+      if (nth(w) === 2 && line % 4 === 2 && line < 4) return wave(lbl, id === 'dA' ? 0 : 2);    // last chorus: the wave
+      if (lbl < 4) return onBeats([P(OPEN, OPEN, { sway: -6 }), P(OPEN, OPEN, { sway: 6 })], lbl);
+      const [a, b] = shimmy(lbl);
+      return P(a, b, { x: 2.5 * Math.sin(4 * Math.PI * lbl) });
+    }
+    case 'brush': case 'iii': {
+      let p = type === 'iii'
+        ? (lbl < 2 ? P(V, V, { jump: hop(lbl) }) : onBeats(BRUSH, lbl))
+        : onBeats(BRUSH, lbl);
+      if (nextType === 'iii') p = mixP(p, P(OPEN, OPEN, { dip: eighths(lbl) }), ramp(lbl, 6, .5));  // "I, I, I"
+      else if (!nextType || w.name === 'chorus' && line % 4 === 3) p.spin = lbl >= 6 ? Math.cos(Math.PI * (lbl - 6)) : 1;
+      return p;
+    }
+    case 'bridge': {
+      if (line === 0) return onBeats([P(HIP), P(HIP), P(PUNCH, HIP), P(HIP, PUNCH), P(PUNCH, HIP), P(HIP), P(HIP), P(HIP)], lbl);  // "Hey, hey, hey"
+      if (line === 7 && lbl >= 4) { const [a, b] = shimmy(lbl); return P(a, b); }                // "We can shake, shake, shake"
+      if (line === 8) {                                                                           // "Yeah, oh!", then crouch
+        if (lbl < 3) return onBeats(GROOVE, lbl);
+        return mixP(P(V), P(DOWN, DOWN, { dip: 9 }), ramp(lbl, 6, 1.5));
+      }
+      if (line === 2 || line === 3) return hipBump(lbl);
+      if (line === 4) return robot(lbl);
+      const p = onBeats(GROOVE, lbl);
+      if (id === 'dA' && within(s, 155.6, 158.3)) return mixP(p, P(HEART, HEART, { nod: 9 }), ramp(s, 155.6, .25) * (1 - ramp(s, 158, .3)));  // "who, me?"
+      return p;
+    }
+    case 'end': return line === 0 ? P(V, V, { jump: hop(lbl), sway: 2 * Math.sin(Math.PI * lbl / 4) })
+      : mixP(P(V), P(V, V, { kL: 30, sway: 4 }), ramp(lbl, 0, .5));                    // finish: one leg out
+  }
+  return P(OPEN);
+}
+
+function starMove(w, s, beat) {
+  const { line, lbl } = w, type = lineType(w);
+  switch (type) {
+    case 'intro': return P(HIP, HIP, { sway: 3 * Math.sin(Math.PI * beat / 2) });
+    case 'verse': {
+      const p = onBeats([P(TALK), P(TALK), P(HIP), P(HIP), P(HIP), P(HIP), P(HIP), P(HIP)], (lbl + 2) % 8);
+      p.sway = 4 * Math.sin(Math.PI * beat / 2);
+      if (nth(w) === 1) { p.x = 6 * Math.cos(Math.PI * lbl / 4); if (Math.floor(lbl) % 4 === 3) p.lR = .6 * Math.sin(Math.PI * (lbl % 1)); }   // second verse: walk and pop a knee
+      if (MMS.some(m => within(s, m + 1.9, m + 3.1))) p.L = [128 + 12 * Math.sin(2 * Math.PI * beat), 30];   // finger wag
+      return p;
+    }
+    case 'pre':
+      if (line === 0) return P([110 + 25 * Math.sin(Math.PI * lbl / 2), 40], null, { sway: 6 * Math.sin(Math.PI * lbl / 2) });
+      if (line === 1) return onBeats([P(PUNCH), P([115, 34])], lbl);
+      if (line === 2) return P(TEMPLE, null, { sway: 4 * Math.sin(Math.PI * lbl / 2) });
+      return mixP(P([lerp(15, 148, ramp(lbl, 0, 6)), 44]), P(DOWN, DOWN, { dip: 8 }), ramp(lbl, 6, 1.5));
+    case 'players': {
+      if (nth(w) === 2) { const p = onBeats(CHEER, lbl); p.jump = hop(lbl % 4, 12); return p; }
+      const p = onBeats([P(V), P(V), P(POINT), P(HIP), P(PUNCH), P([118, 30]), P(PUNCH), P([118, 30])], lbl); p.jump = hop(lbl, 12); p.x = 4 * Math.sin(Math.PI * beat / 4); return p;
+    }
+    case 'haters': if (nth(w) > 0) return kickLine(lbl);
+      return onBeats([P(HIP), P(HIP), P(HIP), P(HIP), P(LOW, null, { dip: 3 }), P(HIP), P(LOW, null, { dip: 3 }), P(HIP)], lbl);
+    case 'shake': if (nth(w) === 2 && line % 4 === 2 && line < 4) return wave(lbl, 1);
+      return lbl < 4 ? P(OPEN, null, { sway: 6 * Math.sin(Math.PI * lbl) }) : P(shimmy(lbl)[0], null, { x: 2 * Math.sin(4 * Math.PI * lbl) });
+    case 'brush': return onBeats([P(BRUSH_IN), P(BRUSH_OUT), P(HIP), P(HIP), P(BRUSH_IN), P(BRUSH_OUT), P(HIP), P(HIP)], lbl);
+    case 'iii': return lbl < 2 ? P(UP, null, { jump: hop(lbl, 12) }) : onBeats([P(UP), P(UP), P(BRUSH_IN), P(BRUSH_OUT), P(HIP), P(HIP), P(OPEN), P(OPEN)], lbl);
+    case 'bridge': {
+      if (line === 0) return lbl >= 1.5 && lbl < 4.5 ? P([168 - 48 * Math.sin(Math.PI * (lbl % 1)), 36]) : P(HIP);   // "Hey, hey, hey"
+      if (line === 8 && lbl >= 3) return mixP(P(UP), P(DOWN, DOWN, { dip: 8 }), ramp(lbl, 6, 1.5));                 // "Yeah, oh!"
+      // The spoken part: talk with the free hand, then act out the words
+      const g = (a, b) => ramp(s, a, .2) * (1 - ramp(s, b - .2, .2));
+      let p = P(onBeats([P(TALK), P([92, 38])], (lbl / 2) % 2).L, null, { sway: 3 * Math.sin(Math.PI * beat / 2) });
+      const acts = [[145.5, 148.6, [30, 44]], [150.1, 152.5, HIP], [153.3, 155.4, HEART], [155.8, 158.3, POINT],
+        [158.4, 160.5, [78, 35 + 6 * Math.sin(2 * Math.PI * beat)]], [160.6, 163.1, shimmy(lbl)[0]]];
+      for (const [a, b, L] of acts) if (within(s, a, b)) p = mixP(p, P(L), g(a, b));
+      return p;
+    }
+    case 'end': return line === 0 ? P(V, null, { jump: hop(lbl, 12) }) : mixP(P(V), P(V, null, { lR: .7, sway: -3 }), ramp(lbl, 0, .5));
+  }
+  return P(HIP);
+}
+
+// Snow inside the globe.
+const CX = 200, CY = 190, R = 160;
+const groundY = x => 291 + 0.0003 * (x - 200) ** 2;
+const flakes = Array.from({ length: 80 }, (_, i) => {
+  const a = rnd(0, Math.PI * 2), d = Math.sqrt(Math.random()) * R;
+  const x = CX + Math.cos(a) * d, y = Math.min(CY + Math.sin(a) * d, groundY(CX + Math.cos(a) * d) - 3);
+  const n = document.createElementNS(NS, 'circle');
+  n.setAttribute('r', rnd(1.2, 2.8).toFixed(1));
+  $(i % 3 ? 'snowBack' : 'snow').appendChild(n);
+  return { x, y, vx: 0, vy: rnd(0, 10), p: rnd(0, 6), n, rest: false };
+});
+// The globe itself stays still. A shake only stirs the snow and glitter inside it.
+function shake(a) {
+  if (reduced) a *= .3;
+  for (const f of flakes.concat(glitter)) { f.rest = false; f.vy -= rnd(40, 190) * a / 5; f.vx += rnd(-90, 90) * a / 5; }
+}
+function kick(n) {
+  for (let i = 0; i < n; i++) { const f = flakes[(Math.random() * flakes.length) | 0]; f.rest = false; f.vy -= rnd(30, 90); f.vx += rnd(-40, 40); }
+}
+function stepGlitter(dt, t, playing) {
+  for (const f of glitter) {
+    if (!f.rest) {
+      f.vy += 26 * dt;
+      f.vx += Math.sin(t * 1.1 + f.p) * (playing ? 26 : 10) * dt;
+      f.vx *= 1 - 2.2 * dt; f.vy *= 1 - 2.2 * dt;
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      const dx = f.x - CX, dy = f.y - CY, d = Math.hypot(dx, dy);
+      if (d > R) { f.x = CX + dx / d * R; f.y = CY + dy / d * R; f.vx *= -.5; f.vy *= -.5; }
+      const g = groundY(f.x) - 2;
+      if (f.y >= g) { f.y = g; if (f.vy >= 0) { f.vx = f.vy = 0; f.rest = true; } }
+    }
+    f.rot += dt * (f.rest ? 20 : 160);
+    const tw = .35 + .65 * Math.abs(Math.sin(t * 4 + f.p));
+    f.n.setAttribute('transform', `translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.rot.toFixed(0)}) scale(${tw.toFixed(2)})`);
+  }
+}
+function stepSnow(dt, t, playing) {
+  for (const f of flakes) {
+    if (!f.rest) {
+      f.vy += 42 * dt;
+      if (playing) f.vx += Math.sin(t * 1.3 + f.p) * 22 * dt;
+      f.vx *= 1 - 2.4 * dt; f.vy *= 1 - 2.4 * dt;
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      const dx = f.x - CX, dy = f.y - CY, d = Math.hypot(dx, dy);
+      if (d > R) {
+        const nx = dx / d, ny = dy / d, dot = f.vx * nx + f.vy * ny;
+        f.x = CX + nx * R; f.y = CY + ny * R;
+        if (dot > 0) { f.vx -= 1.6 * dot * nx; f.vy -= 1.6 * dot * ny; }
+      }
+      const g = groundY(f.x) - 2;
+      if (f.y >= g) { f.y = g; if (f.vy >= 0) { f.vx = f.vy = 0; f.rest = true; } }
+    }
+    f.n.setAttribute('cx', f.x.toFixed(1)); f.n.setAttribute('cy', f.y.toFixed(1));
+  }
+}
+
+// Glitter: gold and silver flecks that sink slower than snow and catch the light
+const GLITTER = ['#ffd66b', '#e8eef7', '#ffb3d1'];
+const glitter = Array.from({ length: 30 }, (_, i) => {
+  const n = document.createElementNS(NS, 'path');
+  n.setAttribute('d', 'M0 -3.2 L.9 -.9 L3.2 0 L.9 .9 L0 3.2 L-.9 .9 L-3.2 0 L-.9 -.9 Z');
+  n.setAttribute('fill', GLITTER[i % 3]);
+  $('glitter').appendChild(n);
+  return { x: rnd(80, 320), y: rnd(60, 280), vx: 0, vy: rnd(0, 6), p: rnd(0, 6), n, rest: false, rot: rnd(0, 360) };
+});
+
+// Confetti for the choruses
+const CONF = ['#ff5fa2', '#ffd66b', '#7fd8ff', '#ffffff', '#8be3a7'];
+const confetti = Array.from({ length: 46 }, (_, i) => {
+  const n = document.createElementNS(NS, 'rect');
+  n.setAttribute('x', -2.5); n.setAttribute('y', -1.5); n.setAttribute('width', 5); n.setAttribute('height', 3);
+  n.setAttribute('fill', CONF[i % 5]); n.setAttribute('opacity', 0);
+  $('confetti').appendChild(n);
+  return { n, life: 0, x: 0, y: 0, vx: 0, vy: 0, p: rnd(0, 6) };
+});
+function burst() {
+  if (reduced) return;
+  for (const c of confetti) { c.life = rnd(4, 6); c.x = rnd(90, 310); c.y = rnd(40, 90); c.vx = rnd(-40, 40); c.vy = rnd(-30, 20); }
+}
+
+// Mirror ball: turning facets, flashing glints, and spots of light that sweep the globe
+const meridians = Array.from({ length: 8 }, () => { const l = document.createElementNS(NS, 'line'); l.setAttribute('y1', 36); l.setAttribute('y2', 64); $('facets').appendChild(l); return l; });
+$('facets').insertAdjacentHTML('beforeend', [-9, -3, 3, 9].map(y => `<ellipse cx="200" cy="${50 + y}" rx="${Math.sqrt(225 - y * y).toFixed(1)}" ry="2"/>`).join(''));
+const glints = Array.from({ length: 7 }, () => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('width', 2.6); r.setAttribute('height', 2.6); $('glints').appendChild(r); return { r, a: rnd(0, 6.28), y: rnd(-11, 11), p: rnd(0, 6) }; });
+// Each spot is light, so it is brightest at the centre and fades at the edge
+const SPOT = ['#ffffff', '#ff5fa2', '#ffd23f', '#5fd4ff'];
+$('spots').insertAdjacentHTML('beforebegin', '<defs>' + SPOT.map((c, i) => `<radialGradient id="spot${i}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') + '</defs>');
+const spots = Array.from({ length: 18 }, (_, i) => {
+  const e = document.createElementNS(NS, 'ellipse');
+  e.setAttribute('rx', rnd(6, 10).toFixed(1)); e.setAttribute('ry', rnd(3.5, 6).toFixed(1)); e.setAttribute('fill', `url(#spot${i % 4})`);
+  $('spots').appendChild(e);
+  return { e, a: rnd(0, 6.28), d: rnd(40, 150), lift: rnd(.3, 1.1), p: rnd(0, 6) };
+});
+
+// Chase lights round the base
+const baseLights = Array.from({ length: 13 }, (_, i) => {
+  const t = .06 + i * .073, u = 1 - t;
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', (u * u * 66 + 2 * u * t * 200 + t * t * 334).toFixed(1));
+  c.setAttribute('cy', (u * u * 338 + 2 * u * t * 356 + t * t * 338 + 4).toFixed(1));
+  c.setAttribute('r', 3.4); c.setAttribute('fill', ['#ff4b4b', '#ffd23f', '#3fd17a', '#fff3c4'][i % 4]);
+  $('baseLights').appendChild(c);
+  return c;
+});
+const BEAM_COLOURS = ['#ffffff', '#ff7ab6', '#7fd8ff', '#ffd166'];
+let heartT = 9, shootT = 9, nextShoot = 4, discoT = 9, rotA = 0;
+const solo = {};   // seconds since each performer was tapped
+const env = (x, a, b, len) => smooth(clamp(x / a, 0, 1)) * smooth(clamp((len - x) / b, 0, 1));
+
+const heads = { T: spring(), dA: spring(120, 8), dB: spring(130, 8) };
+// A leg turns out at the hip (a side kick) and shortens from the hip (a knee lift)
+const setLeg = (id, side, kick, lift) => {
+  const hx = side === 'L' ? -7 : 7, a = (kick + 16 * lift) * (side === 'L' ? 1 : -1);
+  el[id + 'leg' + side].setAttribute('transform', `translate(${hx} -56) rotate(${a.toFixed(1)}) scale(1 ${(1 - .55 * lift).toFixed(3)}) translate(${-hx} 56)`);
+};
+const setArm = (id, p) => {
+  el[id + 'armL'].setAttribute('transform', `translate(-16 -98) rotate(${p[0].toFixed(1)})`);
+  el[id + 'foreL'].setAttribute('transform', `translate(0 24) rotate(${p[1].toFixed(1)})`);
+  el[id + 'armR'].setAttribute('transform', `translate(16 -98) rotate(${(-p[2]).toFixed(1)})`);
+  el[id + 'foreR'].setAttribute('transform', `translate(0 24) rotate(${(-p[3]).toFixed(1)})`);
+};
+// The singer's mic hand: at her mouth while she sings, at her chest between lines
+const SING = [25, -190], REST = [12, -135];
+function poseFor(c, s, beat) {
+  const w = locate(Math.max(beat, 0));
+  const move = (w2, s2, b2) => c.kind === 'star' ? starMove(w2, s2, b2) : dancerMove(w2, s2, c.id);
+  let p = move(w, s, beat);
+  if (w.lbl > 7.6) {           // the end of a line lands on the next line's first move
+    const nb = w.start + (w.line + 1) * 8;
+    p = mixP(p, move(locate(nb), nb * 60 / BPM, nb), smooth((w.lbl - 7.6) / .4));
+  }
+  const pulse = Math.exp(-(beat - Math.floor(beat)) * 7);
+  p.dip += (BOUNCE[w.name] || 0) * pulse;
+  if (w.name !== 'end') p.nod += 5 * pulse * (Math.floor(beat) % 2 ? 1 : -1);
+  if (MMS.some(m => within(s, m + 1.9, m + 3.1))) p.nod += 12 * Math.sin(Math.PI * beat);   // "mm-mm": heads shake no
+  return p;
+}
+// Look 40 ms ahead and glide over 50 ms: moves stay smooth and land within a frame of the beat
+const LOOK = .04, GLIDE = .05, S = {};
+let micK = 0, prevSec = 0;
+let last = performance.now(), prevBeat = -1;
+const clock = musicClock({ videoId: 'nOc68bLYe90', embedEl: $('embed'), onChange });
+fullStage({ stage: $('stage'), svg: $('scene'), safe: [22, 12, 356, 446], onFit: () => pin($('play'), $('scene'), 200, 282) });
+
+function frame(now) {
+  const dt = clamp((now - last) / 1000, 0, .05); last = now;
+  const t = now / 1000, playing = clock.st.playing;
+  const amp = reduced ? .35 : 1;
+  const sec = clock.now() / 1000;
+  for (const k in solo) solo[k] += dt;
+  discoT += dt;
+  const disco = discoT < 3 ? env(discoT, .2, .8, 3) : 0;
+  const beat = playing ? sec * BPM / 60 : t * .5;
+  const b = Math.floor(beat), f = beat - b;
+  const here = playing ? locate(Math.max(beat, 0)).name : '';
+  const chorus = here === 'chorus' || here === 'post' || here === 'end';
+  if (playing && b !== prevBeat) {
+    if (b % 8 === 0 && b > 0) shake(chorus ? 4 : 2.5); else kick(chorus ? 7 : 4);
+    if (BURSTS.includes(b)) burst();
+    if (HEARTS.includes(b)) heartT = 0;
+    prevBeat = b;
+  }
+  if (playing && prevSec < 153.5 && sec >= 153.5 && sec < 154.5) heartT = 0;   // "Oh my God"
+  prevSec = sec;
+  const pulse = playing ? Math.exp(-f * 7) * amp : 0;
+
+  const look = sec + LOOK, lbeat = look * BPM / 60, k = 1 - Math.exp(-dt / GLIDE);
+  micK = lerp(micK, playing && singing(look) ? 1 : 0, 1 - Math.exp(-dt / .08));
+  for (const c of cast) {
+    const id = c.id, star = c.kind === 'star';
+    let p = playing ? poseFor(c, look, lbeat)
+      : star ? P([150 + 12 * Math.sin(t * 5), 38]) : P(OPEN, OPEN, { sway: 2 * Math.sin(t * 1.5) });
+    const sk = (solo[id] ?? 9) / 1.1;
+    if (sk < 1) {                     // tapped: arms up, a jump and a full turn
+      p = mixP(p, P(V, V), env(sk, .15, .2, 1));
+      p.spin = Math.cos(2 * Math.PI * sk); p.jump = Math.max(p.jump, 22 * Math.sin(Math.PI * sk));
+    }
+    if (id === 'dB') p = mirrorP(p);
+    const n = S[id] = S[id] ? mixP(S[id], p, k) : p;
+    const [uL, fL] = ik(n.L), [uR, fR] = star ? [lerp(REST[0], SING[0], micK), lerp(REST[1], SING[1], micK)] : ik(n.R);
+    setArm(id, [uL, fL, uR, fR]);
+    const spin = reduced ? 1 : n.spin, dip = n.dip * amp, jump = n.jump * amp;
+    el[id + 'body'].setAttribute('transform', `translate(${(n.x * amp).toFixed(1)} ${(dip - jump).toFixed(2)}) scale(${spin.toFixed(3)} 1)`);
+    el[id + 'legs'].setAttribute('transform', `translate(0 ${(-dip).toFixed(2)}) scale(1 ${(1 - dip / 58).toFixed(3)})`);
+    setLeg(id, 'L', n.kL * amp, n.lL * amp); setLeg(id, 'R', n.kR * amp, n.lR * amp);
+    el[id + 'torso'].setAttribute('transform', `rotate(${(n.sway * amp).toFixed(2)} 0 -56)`);
+    el[id + 'shadow'].setAttribute('transform', `scale(${(1 - jump / 45).toFixed(3)})`);
+    const a = heads[id](-n.sway * amp * 1.2 + n.nod * amp, dt);
+    el[id + 'head'].setAttribute('transform', `translate(0 -106) rotate(${a.toFixed(2)}) scale(${spin < 0 ? -1 : 1} 1)`);
+  }
+  sparkles.forEach((s, i) => s.setAttribute('opacity', (.35 + .65 * Math.abs(Math.sin(t * 3 + i * 1.7))).toFixed(2)));
+  const bs = Math.sin(t * .9) * (playing ? 5 : 2);
+  $('beamL').setAttribute('transform', `rotate(${bs.toFixed(2)} 95 26)`);
+  $('beamR').setAttribute('transform', `rotate(${(-bs).toFixed(2)} 305 26)`);
+
+  // Beams take a new colour each bar, every beat in a chorus
+  const bc = BEAM_COLOURS[playing ? ((chorus ? b : Math.floor(b / 4)) % 4 + 4) % 4 : 0];
+  $('beams').setAttribute('fill', bc);
+  $('beams').setAttribute('opacity', ((playing ? (chorus ? .2 : .14) + .06 * pulse : .1) + .12 * disco).toFixed(3));
+
+  // Mirror ball
+  rotA += dt * (playing ? 1.6 : .4) * (1 + 2.5 * disco);
+  const rot = rotA;
+  meridians.forEach((l, i) => {
+    const a = rot + i * Math.PI / 8, x = 200 + 15 * Math.sin(a), front = Math.cos(a) > 0;
+    l.setAttribute('x1', x.toFixed(1)); l.setAttribute('x2', x.toFixed(1)); l.setAttribute('opacity', front ? 1 : 0);
+  });
+  glints.forEach(g => {
+    const a = rot + g.a, w = Math.sqrt(225 - g.y * g.y);
+    g.r.setAttribute('x', (200 + w * Math.sin(a) - 1.3).toFixed(1)); g.r.setAttribute('y', (50 + g.y - 1.3).toFixed(1));
+    g.r.setAttribute('opacity', Math.cos(a) > .3 ? (.4 + .6 * Math.abs(Math.sin(t * 6 + g.p))).toFixed(2) : 0);
+  });
+  const spotOn = Math.max(playing ? (chorus ? 1 : .8) : 0, disco);
+  spots.forEach(s => {
+    const a = s.a + rot * .7;
+    s.e.setAttribute('cx', (200 + Math.cos(a) * s.d).toFixed(1));
+    s.e.setAttribute('cy', (50 + s.d * s.lift + Math.sin(a) * s.d * .25).toFixed(1));
+    s.e.setAttribute('opacity', (spotOn * (.65 + .35 * Math.sin(t * 4 + s.p))).toFixed(2));
+  });
+
+  // Chase lights on the base
+  baseLights.forEach((c, i) => c.setAttribute('opacity', playing ? ((i + b) % 3 === 0 ? 1 : .35) : (.55 + .45 * Math.sin(t * 2 + i)).toFixed(2)));
+
+  // A heart floats up from the singer at the end of each phrase
+  heartT += dt;
+  const hk = clamp(heartT / 1.6, 0, 1);
+  $('heart').setAttribute('opacity', heartT < 1.6 ? clamp((1 - hk) / .45, 0, 1).toFixed(2) : 0);
+  $('heart').setAttribute('transform', `translate(${(238 + Math.sin(heartT * 5) * 4).toFixed(1)} ${(118 - hk * 60).toFixed(1)}) scale(${(.9 + hk * .8).toFixed(2)})`);
+
+  // Now and then, a shooting star
+  shootT += dt;
+  if (playing && shootT > nextShoot) { shootT = 0; nextShoot = rnd(5, 9); }
+  const sk = shootT / .7;
+  if (sk < 1) {
+    const x = 70 + sk * 120, y = 46 + sk * 40;
+    $('shoot').setAttribute('x1', x.toFixed(1)); $('shoot').setAttribute('y1', y.toFixed(1));
+    $('shoot').setAttribute('x2', (x - 22).toFixed(1)); $('shoot').setAttribute('y2', (y - 7).toFixed(1));
+    $('shoot').setAttribute('opacity', (Math.sin(Math.PI * sk) * .9).toFixed(2));
+  } else $('shoot').setAttribute('opacity', 0);
+
+  // Confetti flutters down
+  for (const c of confetti) {
+    if (c.life <= 0) continue;
+    c.life -= dt;
+    c.vy += 30 * dt; c.vy *= 1 - 1.8 * dt; c.vx *= 1 - 1.2 * dt;
+    c.x += (c.vx + Math.sin(t * 3 + c.p) * 18) * dt; c.y = Math.min(c.y + c.vy * dt, groundY(c.x) - 2);
+    c.n.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${((t * 200 + c.p * 60) % 360).toFixed(0)}) scale(${Math.cos(t * 6 + c.p).toFixed(2)} 1)`);
+    c.n.setAttribute('opacity', clamp(c.life, 0, 1).toFixed(2));
+  }
+
+  stepSnow(dt, t, playing);
+  stepGlitter(dt, t, playing);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+let sentDown = false;
+function onChange(playing, why) {
+  $('play').hidden = playing;
+  if (!playing) pin($('play'), $('scene'), 200, 282);
+  if (why === 'local') { $('player').hidden = true; $('vhint').hidden = true; $('spotify').hidden = false; }
+  if (why === 'ready') { $('player').hidden = false; $('vhint').hidden = false; $('spotify').hidden = true; }
+  if (why === 'blocked') {          // this phone wants a tap on the video itself
+    $('vhint').textContent = 'Tap play on the video to start the song.';
+    $('player').scrollIntoView({ behavior: 'smooth', block: 'center' }); sentDown = true;
+  }
+  if (playing && sentDown) { sentDown = false; $('vhint').textContent = 'The song plays from this video.'; scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('hint').textContent = playing ? 'Tap the globe to shake it, or tap a dancer.' : why === 'blocked' ? 'Tap play on the video below.' : 'Press play. Then tap the globe or a dancer.';
+  if (playing) shake(5);
+}
+$('play').addEventListener('click', () => clock.toggle());
+// Tap a performer for a solo, the mirror ball for the lights, anywhere else to shake the globe
+function tapGlobe(target) {
+  const who = target.closest('#dA,#dB,#T');
+  if (who) { solo[who.id] = 0; if (who.id === 'T') heartT = 0; kick(10); return; }
+  if (target.closest('#ball')) { discoT = discoT < 3 ? Math.min(discoT, .2) : 0; kick(8); return; }
+  shake(6);
+}
+$('scene').addEventListener('click', e => tapGlobe(e.target));
+$('scene').addEventListener('keydown', e => {
+  if (e.target.getAttribute('role') === 'button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapGlobe(e.target); }
+});
+personalise();
+}
+</script>
+</body>
+</html>

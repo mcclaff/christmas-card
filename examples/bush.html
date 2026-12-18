@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Merry Christmas Sam · Ocean</title>
+<meta name="description" content="A Christmas card: a guitarist plays Ocean by a campfire in the Tasmanian bush. Press the moon to play.">
+<meta property="og:title" content="Merry Christmas Sam">
+<meta property="og:description" content="Press the moon to play.">
+<!-- deslop-allow centred: a greeting card sets its words on the centre line -->
+<!-- deslop-allow gradients: the southern lights are light in the sky, so they fade at both edges -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16282a;--ink:#f6efe0;--moon:#f1ead6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.stage{position:relative;height:100svh;min-height:300px;overflow:hidden;background:#203a44}
+#scene{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hits [data-tap]{cursor:pointer;outline:none}
+#hits [data-tap]:focus-visible{stroke:#fff;stroke-width:2.5;stroke-dasharray:5 4}
+.top,.bottom{position:absolute;left:0;right:0;padding:0 16px;text-align:center;pointer-events:none}
+.top{top:0;padding-top:max(14px,env(safe-area-inset-top))}
+.bottom{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.stage.wide .top,.stage.wide .bottom{right:auto;width:var(--band);text-align:left;padding-left:clamp(20px,3vw,48px)}
+.stage.wide .top{padding-top:clamp(20px,4vh,44px)}
+.stage.wide .bottom{padding-bottom:clamp(20px,4vh,44px)}
+h1{font:700 clamp(42px,12vw,56px)/1.05 Caveat,"Comic Sans MS",cursive;margin:0}
+.stage.wide h1{font-size:clamp(48px,4.6vw,72px)}
+#hint{margin:0;font-size:16px;min-height:24px}
+#from{font:700 30px/1.1 Caveat,"Comic Sans MS",cursive;margin:0 0 6px}
+#play{position:absolute;left:24%;top:20%;width:72px;height:72px;transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--moon);cursor:pointer;display:grid;place-items:center}
+#play svg{width:40%;height:40%;margin-left:8%}
+#play[hidden]{display:none}
+.below{max-width:480px;margin:0 auto;padding:calc(100lvh - 100svh + 36px) 16px 48px;text-align:center}
+#vhint{margin:0 0 12px;font-size:16px}
+#player{width:min(100%,356px);height:200px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+#player iframe{display:block;border:0;width:100%;height:100%}
+#player[hidden],#spotify[hidden],#vhint[hidden]{display:none}
+#spotify{display:inline-block;color:var(--ink);font-weight:600;padding:12px 4px;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 400 470" role="group" aria-label="The Tasmanian bush at night, under stars and shooting stars, with Cradle Mountain and a lake behind. A guitarist sits on a log by a campfire in a Santa hat and plays a 12-string guitar. A wombat, a Tasmanian devil, a pademelon, an echidna, a possum and a platypus are near. Blue gums, pencil pines, silver banksias and Christmas lights.">
+      <defs>
+        <!-- The southern lights are light in the sky, so they fade at both edges -->
+        <linearGradient id="aur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff6fae" stop-opacity="0"/>
+          <stop offset=".4" stop-color="#b76bff" stop-opacity=".35"/>
+          <stop offset=".82" stop-color="#4dffa6" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#4dffa6" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="-1000" y="-1000" width="2400" height="1250" fill="#203a44"/>
+      <g id="aurora" fill="url(#aur)" opacity="0"></g>
+      <g id="stars" fill="#f6efe0"></g>
+      <g id="meteors"></g>
+      <circle cx="96" cy="92" r="36" fill="#f1ead6"/>
+      <path d="M-1000 228 L-820 214 L-640 230 L-470 206 L-330 222 L-180 212 L-60 230 L0 238 L40 230 L80 233 L118 216 L148 208 L172 192 L188 178 L197 160 L205 173 L214 150 L224 169 L233 146 L243 167 L257 158 L271 179 L292 187 L309 171 L320 183 L346 201 L380 213 L400 220 L470 214 L560 196 L640 212 L760 200 L900 222 L1100 208 L1400 226 L1400 262 L-1000 262 Z" fill="#2c4547"/>
+      <path d="M197 160 L201 166 L205 173 M233 146 L236 154" stroke="#3d5a5c" stroke-width="2" fill="none"/>
+      <g id="birds"></g>
+      <rect x="-1000" y="246" width="2400" height="22" fill="#4e7376"/>
+      <g id="ripples" stroke="#d8d3bd" stroke-width="1.6" stroke-linecap="round"></g>
+      <g id="platy">
+        <g id="plBody">
+          <path d="M7 .6 L22 -2.4 M7 .6 L22 3.6" stroke="#a9c7c2" stroke-width=".8" fill="none" opacity=".7"/>
+          <ellipse cx="7.5" cy=".4" rx="3.8" ry="1.6" fill="#4a3324"/>
+          <ellipse rx="7.5" ry="2.6" fill="#5e412d"/>
+          <ellipse cx="-6.5" cy="-.8" rx="3.2" ry="2.4" fill="#5e412d"/>
+          <ellipse cx="-10.6" cy="-.3" rx="3.4" ry="1.4" fill="#2f2b28"/>
+          <circle cx="-7" cy="-1.6" r=".55" fill="#0c0a08"/>
+        </g>
+        <ellipse id="plRing" rx="2" ry=".7" fill="none" stroke="#e6f1ee" stroke-width="1" opacity="0"/>
+        <g id="plDrops" fill="#e6f1ee"></g>
+      </g>
+      <path id="bushline" fill="#1d3330"/>
+      <rect x="-1000" y="300" width="2400" height="1000" fill="#36412b"/>
+      <ellipse id="glow2" cx="262" cy="428" rx="150" ry="52" fill="#f2a03d" opacity=".08"/>
+      <ellipse id="glow" cx="262" cy="428" rx="80" ry="26" fill="#f2a03d" opacity=".16"/>
+      <g id="grass" stroke="#a59a5c" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
+      <g id="gums"></g>
+      <g id="trees"></g>
+      <g id="choc"></g>
+      <g id="possum" transform="translate(51 214)">
+        <g id="poBody">
+          <path id="poTail" d="M-1 12 Q-11 28 -5 44 Q-1 50 4 46 Q-2 34 5 15 Z" fill="#2a2522"/>
+          <ellipse cy="5" rx="7.5" ry="12" fill="#8e8a84"/>
+          <ellipse cx="1.5" cy="8" rx="4" ry="8" fill="#d3cabd"/>
+          <ellipse cx="-6.5" cy="15" rx="3.2" ry="2.2" fill="#6f6a64"/>
+          <ellipse cx="-6.5" cy="-3" rx="3.2" ry="2.2" fill="#6f6a64"/>
+          <g id="poHead" transform="translate(1 -9)">
+            <path d="M-6 -3 L-7.5 -12 L-1.5 -6.5 Z M6 -3 L7.5 -12 L1.5 -6.5 Z" fill="#8e8a84"/>
+            <path d="M-5.6 -4.6 L-6.4 -9.6 L-3 -6.4 Z M5.6 -4.6 L6.4 -9.6 L3 -6.4 Z" fill="#d79aa2"/>
+            <ellipse rx="7" ry="6.2" fill="#9b968f"/>
+            <ellipse cy="3" rx="3.2" ry="2.6" fill="#c2b9ac"/>
+            <circle cy="4.2" r="1.2" fill="#d98c97"/>
+            <g id="poEyes"><circle cx="-3.1" cy="-1" r="2.1" fill="#120f0e"/><circle cx="3.1" cy="-1" r="2.1" fill="#120f0e"/>
+              <circle class="shine" cx="-2.5" cy="-1.6" r=".75" fill="#fff2b8"/><circle class="shine" cx="3.7" cy="-1.6" r=".75" fill="#fff2b8"/></g>
+          </g>
+        </g>
+      </g>
+      <g id="pad" transform="translate(336 386)">
+        <ellipse id="padShadow" cy="1" rx="16" ry="3" fill="#000" opacity=".2"/>
+        <g id="pdBody">
+          <path d="M6 -3 Q22 -3 31 2 Q20 1 6 1 Z" fill="#6b4f3c"/>
+          <ellipse cx="-2" cy="-1.6" rx="10" ry="2.6" fill="#5e4535"/>
+          <path d="M-8 -1 Q-13 -16 -6 -27 Q2 -34 8 -22 Q12 -10 7 -1 Z" fill="#7d5f48"/>
+          <ellipse cx="3" cy="-9" rx="7" ry="8" fill="#755841"/>
+          <ellipse cx="-6.2" cy="-14" rx="3.4" ry="8" fill="#b69576"/>
+          <path d="M-8 -19 Q-12 -15 -11 -12" stroke="#5e4535" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g id="pdHead" transform="translate(-7 -29)">
+            <g id="pdEarB"><ellipse cx="3" cy="-7" rx="2.4" ry="5.5" fill="#6e5240"/></g>
+            <g id="pdEarF"><ellipse cy="-8" rx="2.6" ry="6" fill="#7d5f48"/><ellipse cy="-8" rx="1.3" ry="4" fill="#c99a86"/></g>
+            <ellipse rx="6" ry="5" fill="#7d5f48"/>
+            <ellipse cx="-6" cy="1.5" rx="4.5" ry="3" fill="#7d5f48"/>
+            <circle cx="-10" cy="1" r="1.2" fill="#2a1e18"/>
+            <circle cx="-2.5" cy="-1" r="1.4" fill="#120c09"/><circle cx="-2.1" cy="-1.4" r=".5" fill="#fff"/>
+          </g>
+        </g>
+      </g>
+      <path id="wire" d="M42 40 Q210 92 380 28" fill="none" stroke="#2a2420" stroke-width="1.5"/>
+      <g id="bulbs"></g>
+      <g transform="translate(140 404)">
+        <path d="M-62 -6 Q-62 -12 -54 -12 L54 -13 Q62 -13 62 -5 L62 5 Q62 11 54 11 L-54 12 Q-62 12 -62 5 Z" fill="#6e5640"/>
+        <ellipse cx="56" cy="-1" rx="6" ry="11" fill="#9a7d5c"/><ellipse cx="56" cy="-1" rx="2.5" ry="5" fill="#6e5640"/>
+        <path d="M-40 -4 Q-10 -8 20 -3 M-20 4 Q10 1 40 5" stroke="#5a4532" stroke-width="1.5" fill="none"/>
+      </g>
+      <g id="devil" transform="translate(70 457)">
+        <ellipse cy="1" rx="24" ry="4" fill="#000" opacity=".25"/>
+        <path d="M-16 -13 Q-31 -13 -35 -4 Q-26 -6 -16 -6 Z" fill="#191513"/>
+        <rect x="-16" y="-8" width="8" height="9" rx="3" fill="#191513"/>
+        <rect x="6" y="-8" width="8" height="9" rx="3" fill="#191513"/>
+        <ellipse cx="-3" cy="-13" rx="19" ry="11" fill="#191513"/>
+        <path d="M5 -22 Q10 -14 7 -5 L3 -6 Q5 -14 1 -21 Z" fill="#f2ece2"/>
+        <g id="dHead" transform="translate(14 -21)">
+          <path id="dMouth" fill="#b8394f"/>
+          <g id="dJaw"><path d="M2 2.5 Q10 8 17 4.5 L16.5 2.5 Z" fill="#191513"/><path d="M9 4.6 l1 -1.8 l1 1.8 Z M13 4.4 l1 -1.8 l1 1.8 Z" fill="#fff"/></g>
+          <g id="dTop">
+            <circle cx="-4" cy="-10" r="4.6" fill="#191513"/><circle id="dEar1" cx="-4" cy="-10" r="2.5" fill="#a8686c"/>
+            <circle cx="5" cy="-11" r="4.6" fill="#191513"/><circle id="dEar2" cx="5" cy="-11" r="2.5" fill="#a8686c"/>
+            <ellipse cy="-2" rx="11" ry="9.5" fill="#191513"/>
+            <path d="M4 -6 Q16 -6 18.5 1.5 L3 3 Z" fill="#191513"/>
+            <path d="M9 2.4 l1 2 l1 -2 Z M13 2 l1 2 l1 -2 Z" fill="#fff"/>
+            <circle cx="17.6" cy="-.2" r="1.9" fill="#3a2426"/>
+            <circle cx="5" cy="-4" r="1.7" fill="#000"/><circle cx="5.6" cy="-4.6" r=".6" fill="#fff"/>
+          </g>
+        </g>
+      </g>
+      <g id="jb" transform="translate(140 394) scale(1.3)"></g>
+      <g id="fire" transform="translate(262 428)">
+        <ellipse cx="-26" cy="4" rx="9" ry="6" fill="#7d7a70"/><ellipse cx="26" cy="4" rx="9" ry="6" fill="#6f6c63"/>
+        <ellipse cx="-12" cy="10" rx="9" ry="6" fill="#8a877c"/><ellipse cx="13" cy="10" rx="9" ry="6" fill="#77746a"/>
+        <path d="M-28 -2 L24 8" stroke="#5a3d26" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-24 8 L28 -2" stroke="#6b4a2e" stroke-width="7" stroke-linecap="round"/>
+        <path id="f0" d="M-20 2 C-24 -14 -10 -26 -4 -46 C2 -30 8 -34 10 -50 C18 -34 26 -18 20 2 Z" fill="#e8622c"/>
+        <path id="f1" d="M-13 2 C-16 -10 -6 -20 -2 -36 C3 -24 9 -26 11 -38 C16 -24 18 -10 14 2 Z" fill="#f59b2c"/>
+        <path id="f2" d="M-7 2 C-9 -6 -3 -12 0 -24 C3 -14 8 -12 8 2 Z" fill="#ffd66b"/>
+      </g>
+      <g id="sparks" fill="#ffd66b"></g>
+      <g id="moths" fill="#e9e1cc"></g>
+      <g id="ech" transform="translate(196 459)">
+        <ellipse cy="1" rx="18" ry="3" fill="#000" opacity=".22"/>
+        <g id="ecWalk">
+          <ellipse cx="-8" cy="-1" rx="3" ry="2" fill="#2e241c"/><ellipse cx="7" cy="-1" rx="3" ry="2" fill="#2e241c"/>
+          <ellipse id="ecBody" cy="-7" rx="15" ry="9" fill="#6a5238"/>
+          <path id="ecSp1" stroke="#ecd9a8" stroke-width="1.6" stroke-linecap="round"/>
+          <path id="ecTip1" stroke="#231a13" stroke-width="1.6" stroke-linecap="round"/>
+          <g id="ecBall" opacity="0">
+            <path id="ecSp2" stroke="#ecd9a8" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="ecTip2" stroke="#231a13" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g id="ecFace">
+            <path d="M15 -6.5 Q24 -5.5 31 -2.5 Q24 -1.6 15 -1.2 Z" fill="#4a3826"/>
+            <ellipse cx="14" cy="-4.2" rx="5" ry="4.2" fill="#7a5f42"/>
+            <circle cx="15.6" cy="-5.2" r="1" fill="#0d0a07"/>
+          </g>
+        </g>
+      </g>
+      <g id="wombat" transform="translate(338 440)">
+        <ellipse rx="30" ry="20" fill="#6e5b4a"/>
+        <ellipse cx="6" cy="14" rx="9" ry="5" fill="#5c4b3c"/><ellipse cx="-14" cy="15" rx="8" ry="5" fill="#5c4b3c"/>
+        <g id="wHead" transform="translate(-26 -8)">
+          <circle r="14" fill="#7a6653"/>
+          <circle cx="-3" cy="-13" r="4.5" fill="#7a6653"/><circle cx="7" cy="-12" r="4.5" fill="#7a6653"/>
+          <ellipse cx="-11" cy="3" rx="6" ry="5" fill="#3a2f27"/>
+          <circle cx="-4" cy="-3" r="1.8" fill="#1d1712"/>
+        </g>
+      </g>
+      <!-- Tap targets, on top and see-through. Each follows its animal. -->
+      <g id="hits" fill="transparent">
+        <rect data-tap="sky" x="-1000" y="-1000" width="2400" height="1140" role="button" tabindex="0" aria-label="The sky: show the southern lights and shooting stars"/>
+        <ellipse data-tap="jb" cx="140" cy="330" rx="42" ry="110" role="button" tabindex="0" aria-label="The guitarist: a big strum"/>
+        <circle data-tap="fire" cx="262" cy="408" r="30" role="button" tabindex="0" aria-label="The campfire: a burst of sparks"/>
+        <circle id="hit-devil" data-tap="devil" cx="80" cy="440" r="28" role="button" tabindex="0" aria-label="The Tasmanian devil: a big yawn"/>
+        <circle id="hit-ech" data-tap="ech" cx="198" cy="450" r="24" role="button" tabindex="0" aria-label="The echidna: curl up"/>
+        <circle id="hit-wombat" data-tap="wombat" cx="335" cy="434" r="32" role="button" tabindex="0" aria-label="The wombat: zoomies"/>
+        <circle id="hit-pad" data-tap="pad" cx="332" cy="368" r="26" role="button" tabindex="0" aria-label="The pademelon: hop"/>
+        <circle id="hit-possum" data-tap="possum" cx="51" cy="212" r="22" role="button" tabindex="0" aria-label="The possum: climb"/>
+        <circle id="hit-platy" data-tap="platy" cx="80" cy="250" r="18" role="button" tabindex="0" aria-label="The platypus: dive"/>
+      </g>
+    </svg>
+    <div class="top"><h1>Merry Christmas<span id="to"> Sam</span></h1></div>
+    <div class="bottom"><p id="from" hidden></p><p id="hint">Tap the moon to play. Then tap the animals.</p></div>
+    <button id="play" type="button" aria-label="Play Ocean">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L21 12 L5 21 Z" fill="#16282a"/></svg>
+    </button>
+  </section>
+  <section class="below">
+    <p id="vhint">The song plays from this video.</p>
+    <div id="player"><div id="embed"></div></div>
+    <a id="spotify" href="https://www.youtube.com/watch?v=jdYJf_ybyVo" target="_blank" rel="noopener" hidden>Watch Ocean on YouTube</a>
+  </section>
+</main>
+<script>
+/*COMMON*/
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const SKIN = '#eab091', SHIRT = '#f2ede1', DENIM = '#33557f';
+const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+// Stars, lake ripples and button grass
+const stars = Array.from({ length: 22 }, () => mk('circle', { cx: rnd(150, 400).toFixed(0), cy: rnd(8, 118).toFixed(0), r: rnd(.6, 1.5).toFixed(1) }, $('stars')))
+  .concat(Array.from({ length: 70 }, () => { const x = rnd(-800, 1200), y = rnd(-700, 118); return Math.hypot(x - 96, y - 92) < 44 ? null : mk('circle', { cx: x.toFixed(0), cy: y.toFixed(0), r: rnd(.6, 1.5).toFixed(1) }, $('stars')); }).filter(Boolean))
+  .concat(Array.from({ length: 46 }, () => { const x = rnd(-900, 1300), y = 118 + 100 * Math.random() ** 1.6; return Math.hypot(x - 96, y - 92) < 44 ? null : mk('circle', { cx: x.toFixed(0), cy: y.toFixed(0), r: rnd(.5, 1.2).toFixed(1), opacity: (1 - (y - 118) / 140).toFixed(2) }, $('stars')); }).filter(Boolean));
+const ripples = Array.from({ length: 27 }, (_, i) => ({ l: mk('line', {}, $('ripples')), x: i < 7 ? 30 + i * 52 + rnd(-10, 10) : (i % 2 ? -640 : 420) + (i >> 1) * 52 + rnd(-10, 10), y: 250 + (i % 3) * 6, w: rnd(10, 22), p: rnd(0, 6) }));
+for (let i = 0; i < 170; i++) {
+  const x = i < 26 ? rnd(10, 390) : i < 56 ? rnd(0, 400) : rnd(-800, 1200), y = i < 26 ? rnd(330, 465) : i < 56 ? rnd(480, 800) : rnd(330, 1100);
+  if (Math.abs(x - 262) < 45 && y > 400 && y < 470 || i >= 26 && x > 0 && x < 400 && y < 470) continue;
+  mk('path', { d: `M${x - 6} ${y} Q${x - 4} ${y - 9} ${x - 8} ${y - 15} M${x} ${y} L${x + 1} ${y - 16} M${x + 6} ${y} Q${x + 5} ${y - 9} ${x + 9} ${y - 13}` }, $('grass'));
+}
+
+// The bush along the lake: lumpy eucalypt crowns, with the spires of pencil pines
+// (Athrotaxis cupressoides), the native conifer that rings the lakes under Cradle Mountain
+{
+  let d = 'M-1000 268', x = -1000;
+  while (x < 1400) {
+    if (Math.random() < .16) {
+      const w = rnd(7, 11), h = rnd(16, 28), b = 262 + rnd(-2, 3);
+      d += ` L${x.toFixed(1)} ${b.toFixed(1)} L${(x + w * .22).toFixed(1)} ${(b - h * .5).toFixed(1)} L${(x + w * .4).toFixed(1)} ${(b - h * .85).toFixed(1)} L${(x + w / 2).toFixed(1)} ${(b - h).toFixed(1)} L${(x + w * .62).toFixed(1)} ${(b - h * .8).toFixed(1)} L${(x + w * .8).toFixed(1)} ${(b - h * .45).toFixed(1)} L${(x + w).toFixed(1)} ${b.toFixed(1)}`;
+      x += w;
+    } else {
+      const n = 2 + (Math.random() < .5 ? 1 : 0), w = rnd(26, 46);
+      for (let k = 0; k < n; k++) {
+        const ww = w / n, top = 262 - rnd(7, 17);
+        d += ` Q${(x + ww * .2).toFixed(1)} ${(top + rnd(0, 4)).toFixed(1)} ${(x + ww * .5).toFixed(1)} ${top.toFixed(1)} Q${(x + ww * .8).toFixed(1)} ${(top + rnd(0, 4)).toFixed(1)} ${(x + ww).toFixed(1)} ${(262 + rnd(-3, 3)).toFixed(1)}`;
+        x += ww;
+      }
+    }
+  }
+  $('bushline').setAttribute('d', d + ' L1446 330 L-1000 330 Z');
+}
+
+// Tasmanian blue gums (Eucalyptus globulus, the state's floral emblem): pale trunks with
+// peeling bark, and open clumps of drooping, sickle-shaped, blue-grey leaves running off the top
+function gumLeaves() {
+  const clumps = [[0, 0, 70, 34], [80, -6, 60, 30], [124, 12, 34, 20], [330, -4, 60, 34], [300, 8, 40, 22], [420, -8, 50, 26],
+    [-300, -4, 80, 34], [-210, 8, 50, 24], [-380, 10, 50, 26], [700, -2, 80, 34], [610, 10, 46, 22], [790, 6, 56, 26]];
+  const tones = ['#4c6c5b', '#6c8f7b', '#93b29f'], d = ['', '', ''];
+  let twigs = '', mass = '';
+  for (const [cx, cy, rx, ry] of clumps) {
+    // a few twigs into each clump
+    for (let k = 0; k < 3; k++) { const a = rnd(-2.6, -.5); twigs += `M${cx} ${cy + ry * .5} q${(Math.cos(a) * rx * .25).toFixed(1)} ${(Math.sin(a) * ry * .25).toFixed(1)} ${(Math.cos(a) * rx * .5).toFixed(1)} ${(Math.sin(a) * ry * .5).toFixed(1)}`; }
+    for (let k = 0; k < 6; k++) { const a = rnd(0, 6.3), r = Math.sqrt(Math.random()) * .6; mass += `<ellipse cx="${(cx + Math.cos(a) * rx * r).toFixed(1)}" cy="${(cy + Math.sin(a) * ry * r).toFixed(1)}" rx="${rnd(9, 16).toFixed(1)}" ry="${rnd(6, 10).toFixed(1)}"/>`; }
+    // leaves hang in small bunches, thicker in the middle, with sky between the bunches
+    const bunches = Math.round(rx * ry / 32);
+    for (let b = 0; b < bunches; b++) {
+      const r = Math.sqrt(Math.random()), a = rnd(0, Math.PI * 2), bx = cx + Math.cos(a) * rx * r, by = cy + Math.sin(a) * ry * r;
+      const tone = by > cy + ry * .3 ? 0 : r < .5 && Math.random() < .5 ? 2 : 1;
+      for (let l = 0; l < 7; l++) {
+        const x = bx + rnd(-6, 6), y = by + rnd(-3, 3), L = rnd(10, 16), tilt = rnd(-.6, .6), side = Math.random() < .5 ? -1 : 1;
+        const ex = x + Math.sin(tilt) * L, ey = y + Math.cos(tilt) * L, w = 2.6 * side;
+        d[tone] += `M${x.toFixed(1)} ${y.toFixed(1)} Q${((x + ex) / 2 + w).toFixed(1)} ${((y + ey) / 2).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${((x + ex) / 2 + w * .2).toFixed(1)} ${((y + ey) / 2).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Z`;
+      }
+    }
+  }
+  return `<g fill="#2f4a3c">${mass}</g><path d="${twigs}" stroke="#8f8775" stroke-width="1.6" stroke-linecap="round" fill="none"/>` + d.map((dd, i) => `<path d="${dd}" fill="${tones[i]}"/>`).join('');
+}
+$('gums').innerHTML = `
+  <path d="M14 1300 L18 470 L30 0 L31 -1000 L52 -1000 L52 0 L50 470 L50 1300 Z" fill="#d9d3c4"/>
+  <path d="M41 1300 L42 470 L46 0 L46 -1000 L52 -1000 L52 0 L50 470 L50 1300 Z" fill="#b0a894"/>
+  <path d="M26 380 q6 -30 2 -60 M34 250 q5 -24 1 -50 M30 140 q4 -20 0 -40 M34 -60 q4 -20 0 -44 M28 560 q6 -26 2 -54" stroke="#a89e86" stroke-width="3" fill="none"/>
+  <path d="M30 120 Q70 90 96 40" stroke="#c9c2b0" stroke-width="7" fill="none"/>
+  <path d="M360 1300 L362 470 L370 0 L370 -1000 L384 -1000 L384 0 L382 470 L383 1300 Z" fill="#cfc8b6"/>
+  <path d="M375 1300 L376 470 L380 0 L380 -1000 L384 -1000 L384 0 L382 470 L383 1300 Z" fill="#a69e8a"/>
+  ${[[-300, 26], [700, 22]].map(([x, w]) => `<path d="M${x - w / 2 - 4} 1300 L${x - w / 2} 470 L${x - w / 2 + 6} 0 L${x - w / 2 + 6} -1000 L${x + w / 2} -1000 L${x + w / 2} 470 L${x + w / 2 + 1} 1300 Z" fill="#d3ccbb"/>
+    <path d="M${x + w / 2 - 7} 1300 L${x + w / 2 - 7} -1000 L${x + w / 2} -1000 L${x + w / 2 + 1} 1300 Z" fill="#aca48f"/>
+    <path d="M${x - 4} 420 q6 -30 2 -60 M${x} 220 q5 -24 1 -50" stroke="#a89e86" stroke-width="3" fill="none"/>`).join('')}
+  <g id="canopy">${gumLeaves()}</g>`;
+
+// Native trees in the middle ground. Pencil pines: dark, narrow and tufted, with a short
+// trunk. Silver banksias (Banksia marginata): grey-green, with upright yellow flower spikes.
+const trees = [{ k: 'pine', x: 304, y: 318, h: 112 }, { k: 'banksia', x: 78, y: 352, h: 44 }, { k: 'pine', x: -110, y: 352, h: 84 },
+  { k: 'pine', x: -240, y: 326, h: 104 }, { k: 'pine', x: 488, y: 334, h: 98 }, { k: 'banksia', x: 610, y: 362, h: 46 }];
+const treeGroups = trees.map(f => {
+  const g = mk('g', {}, $('trees')), crown = mk('g', {}, g);
+  if (f.k === 'pine') {
+    mk('rect', { x: f.x - 2.5, y: f.y - 14, width: 5, height: 14, fill: '#4a3626' }, g);
+    g.insertBefore(g.lastChild, crown);
+    const W = f.h * .22, N = 24, base = f.y - 10, H = f.h - 10, L = [], R = [];
+    const half = u => W / 2 * Math.sqrt(Math.max(0, 1 - u ** 3.2)) * (1 - .25 * u);     // a column with a blunt, rounded top
+    for (let k = 0; k <= N; k++) {
+      const u = k / N, y = base - u * H, w = half(u);
+      L.push(`${(f.x - w - rnd(0, 1.8)).toFixed(1)} ${y.toFixed(1)}`); R.push(`${(f.x + w + rnd(0, 1.8)).toFixed(1)} ${y.toFixed(1)}`);
+    }
+    mk('path', { d: 'M' + L.join(' L') + ' L' + R.reverse().join(' L') + 'Z', fill: '#25402f', 'stroke-linejoin': 'round' }, crown);
+    // the side toward the campfire catches a little light
+    const lit = f.x > 262 ? -1 : 1, M = [];
+    for (let k = 1; k < N; k++) { const u = k / N; M.push(`${(f.x + lit * half(u) * rnd(.45, .85)).toFixed(1)} ${(base - u * H).toFixed(1)}`); }
+    mk('path', { d: `M${f.x} ${base} L${M.join(' L')} L${f.x} ${(base - H * .96).toFixed(1)} Z`, fill: '#32523a' }, crown);
+    let tufts = '';
+    for (let k = 0; k < 26; k++) { const u = rnd(.05, .9), y = base - u * H, x = f.x + rnd(-.7, .7) * half(u); tufts += `M${x.toFixed(1)} ${y.toFixed(1)} l${rnd(-1.5, 1.5).toFixed(1)} -3.2`; }
+    mk('path', { d: tufts, stroke: '#4a704f', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' }, crown);
+    return { crown, pivot: [f.x, f.y], amp: .7, p: rnd(0, 6) };
+  }
+  // banksia: short gnarled trunk, a clumpy crown, yellow spikes standing up out of it
+  mk('path', { d: `M${f.x - 4} ${f.y} Q${f.x - 1} ${f.y - f.h * .3} ${f.x - 5} ${f.y - f.h * .55} M${f.x + 3} ${f.y} Q${f.x + 2} ${f.y - f.h * .35} ${f.x + 7} ${f.y - f.h * .6}`, stroke: '#5c5048', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, g);
+  g.appendChild(crown);
+  const cy = f.y - f.h * .72;
+  [[-14, 4, 15, 11], [12, 4, 15, 11], [0, -6, 17, 12], [-6, 8, 13, 9], [8, 9, 12, 8]].forEach(([dx, dy, rx, ry]) =>
+    mk('ellipse', { cx: f.x + dx, cy: cy + dy, rx, ry, fill: '#55684a' }, crown));
+  let lv = '';
+  for (let k = 0; k < 70; k++) { const a = rnd(0, Math.PI * 2), r = Math.sqrt(Math.random()), x = f.x + Math.cos(a) * 24 * r, y = cy + 2 + Math.sin(a) * 15 * r, b = rnd(-1.2, 1.2); lv += `M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.cos(b) * 4).toFixed(1)} ${(Math.sin(b) * 4 - 1).toFixed(1)}`; }
+  mk('path', { d: lv, stroke: '#9aab88', 'stroke-width': 1.2, 'stroke-linecap': 'round', fill: 'none' }, crown);
+  [[-16, -4], [-5, -12], [7, -9], [17, 0], [-10, 6], [3, 2]].forEach(([dx, dy]) => {
+    mk('rect', { x: f.x + dx - 2.2, y: cy + dy - 8, width: 4.4, height: 9, rx: 2, fill: '#e3bd45' }, crown);
+    mk('path', { d: `M${f.x + dx - 2} ${cy + dy - 5} h4 M${f.x + dx - 2} ${cy + dy - 2} h4`, stroke: '#b98d2c', 'stroke-width': .8 }, crown);
+  });
+  return { crown, pivot: [f.x, f.y - f.h * .4], amp: 1.4, p: rnd(0, 6) };
+});
+
+// Fairy lights strung between the gums
+const LIGHT = ['#ff4b4b', '#ffd23f', '#3fd17a', '#5ab8ff', '#fff3c4'];
+const bulbs = [];
+for (let i = 0; i < 14; i++) {
+  const t = .05 + i * .068, x = (1 - t) ** 2 * 42 + 2 * (1 - t) * t * 210 + t * t * 380, y = (1 - t) ** 2 * 40 + 2 * (1 - t) * t * 92 + t * t * 28;
+  bulbs.push(mk('ellipse', { cx: x.toFixed(1), cy: (y + 5).toFixed(1), rx: 3.6, ry: 5, fill: LIGHT[i % 5] }, $('bulbs')));
+}
+
+// Sparks from the fire
+const sparks = Array.from({ length: 48 }, () => ({ n: mk('circle', { r: rnd(.8, 1.8).toFixed(1), opacity: 0 }, $('sparks')), life: 0, x: 0, y: 0, vx: 0, vy: 0 }));
+function flare() {
+  let c = 0;
+  for (const s of sparks) if (s.life <= 0 && c++ < 24) { s.life = rnd(1, 2.2); s.x = 262 + rnd(-8, 8); s.y = 398; s.vx = rnd(-40, 40); s.vy = -rnd(70, 130); }
+}
+
+// Southern lights: three curtains over Cradle Mountain. They ripple, and taper at the left end.
+const aurora = [{ base: 104, h: 62, p: 0, x0: 118, x1: 1100 }, { base: 130, h: 50, p: 2.1, x0: 150, x1: 1000 }, { base: 84, h: 44, p: 4.2, x0: 196, x1: 1100 },
+  { base: 100, h: 56, p: 1.3, x0: -760, x1: 40 }]
+  .map(a => Object.assign(a, { n: mk('path', {}, $('aurora')) }));
+function curtain(a, t) {
+  const top = [], bot = [];
+  for (let x = a.x0; x <= a.x1; x += 8) {
+    const w = smooth(clamp((x - a.x0) / 50, 0, 1)) * smooth(clamp((a.x1 - x) / 50, 0, 1));
+    top.push(`${x} ${(a.base - a.h * w * (.55 + .45 * Math.sin(x * .035 + t * .6 + a.p))).toFixed(1)}`);
+    bot.push(`${x} ${(a.base + w * (4 + 4 * Math.sin(x * .05 - t * 1.1 + a.p))).toFixed(1)}`);
+  }
+  return 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + 'Z';
+}
+
+// Yellow-tailed black cockatoos fly over in pairs, with slow deep wingbeats
+const BIRD = `<path class="w" d="M-2 0 Q3 -12 11 -15 Q8 -5 5 0 Z" fill="#0d0b0c"/>
+  <path d="M5 -1.6 L20 -2.6 L20 2.6 L5 1.6 Z" fill="#161415"/><rect x="12" y="-2.3" width="4.5" height="4.6" fill="#f2c94c"/>
+  <ellipse rx="8" ry="3.2" fill="#161415"/><circle cx="-8" cy="-1" r="3.3" fill="#161415"/>
+  <circle cx="-8.6" cy=".1" r="1.6" fill="#f2c94c"/><path d="M-11 -1.5 L-13.6 .6 L-10.6 1.1 Z" fill="#cfc6b6"/>
+  <path class="w" d="M-2 0 Q3 -12 11 -15 Q8 -5 5 0 Z" fill="#262223"/>`;
+const birds = [0, 1].map(i => { const g = mk('g', { opacity: 0 }, $('birds')); g.innerHTML = BIRD; return { g, wings: [...g.querySelectorAll('.w')], i }; });
+let nextBird = 30, birdT = 24;          // the first pair comes over 6 s in
+
+// The cockatoos drop blocks of chocolate, half out of a red Christmas wrapper. A block
+// tumbles down, bounces once in the grass, settles flat and melts away after a while.
+const CHOC = `<rect x="-5" y="-3.2" width="10" height="6.4" rx=".9" fill="#5b3421"/>
+  <path d="M-1.7 -3.2 V3.2 M-5 0 H1.4" stroke="#3d2216" stroke-width=".6"/>
+  <path d="M-4.3 -2.5 h2 M-1 -2.5 h2 M-4.3 .7 h2 M-1 .7 h2" stroke="#86533a" stroke-width=".55" stroke-linecap="round"/>
+  <rect x="1.4" y="-3.6" width="4" height="7.2" rx=".6" fill="#c8372d"/><rect x="1.4" y="-3.6" width=".8" height="7.2" fill="#e7c25a"/>`;
+const chocs = Array.from({ length: 14 }, () => { const n = mk('g', { opacity: 0 }, $('choc')); n.innerHTML = CHOC; return { n, on: false }; });
+function dropChoc(x, y) {
+  const c = chocs.find(c => !c.on); if (!c) return;
+  Object.assign(c, { on: true, x, y, vx: rnd(-18, -10), vy: rnd(-12, -4), a: rnd(0, 360), va: rnd(-320, 320) * (reduced ? .2 : 1),
+    landY: rnd(340, 450), landed: false, bounced: false, rest: 0, flat: 0 });
+}
+// Where blocks may land: clear of Johnny, the log and the fire, so they show
+function planDrops() {
+  const zones = [[view.x + 15, 96], [198, 232], [300, view.x + view.w - 15]].filter(([a, b]) => b - a > 8);
+  const total = zones.reduce((n, [a, b]) => n + b - a, 0), xs = [];
+  const n = Math.random() < .5 ? 2 : 3;
+  for (let k = 0; k < n; k++) {
+    let r = rnd(0, total);
+    for (const [a, b] of zones) { if (r <= b - a) { xs.push(a + r + 26); break; } r -= b - a; }   // the block drifts about 26 left as it falls
+    if (xs.length > 1 && Math.abs(xs[xs.length - 1] - xs[xs.length - 2]) < 16) xs.pop();
+  }
+  return xs;
+}
+function stepChoc(dt) {
+  for (const c of chocs) {
+    if (!c.on) continue;
+    if (!c.landed) {
+      c.vy += 170 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
+      if (c.y >= c.landY) {
+        c.y = c.landY;
+        if (!c.bounced && c.vy > 60) { c.vy = -c.vy * .28; c.vx *= .4; c.va *= .35; c.bounced = true; }
+        else { c.landed = true; c.flat = Math.round(c.a / 180) * 180 + rnd(-10, 10); }
+      }
+    } else {
+      c.rest += dt; c.a = lerp(c.a, c.flat, clamp(dt * 14, 0, 1));
+      if (c.rest > 7) { c.on = false; c.n.setAttribute('opacity', 0); continue; }
+    }
+    const k = 1.6 + .6 * (c.landY - 340) / 110;             // nearer blocks look bigger
+    c.n.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.a.toFixed(0)}) scale(${k.toFixed(2)})`);
+    c.n.setAttribute('opacity', clamp(7 - c.rest, 0, 1).toFixed(2));
+  }
+}
+
+// Shooting stars: one every few seconds, one on each 12th-fret harmonic (the chimes, at most
+// one a second), and a pair when you tap the sky. They pass behind the moon and the mountain.
+const meteors = Array.from({ length: 5 }, () => {
+  const g = mk('g', { opacity: 0 }, $('meteors'));
+  return { g, tail: mk('path', { fill: '#f6efe0' }, g), head: mk('circle', { r: 1.3, fill: '#fffdf4' }, g), age: 9, life: 1 };
+});
+let nextMeteor = 3, lastMeteor = -9, lastHarm = -1e9;
+function shoot(t) {
+  const m = meteors.find(m => m.age >= m.life); if (!m) return;
+  const dir = Math.random() < .5 ? -1 : 1, ang = rnd(.3, .6);
+  Object.assign(m, { age: 0, life: rnd(.7, 1.1), sp: rnd(240, 360), L: rnd(40, 70), dx: dir * Math.cos(ang), dy: Math.sin(ang),
+    x: view.x + view.w * rnd(.12, .88), y: rnd(Math.max(view.y + 12, -140), 100) });
+  lastMeteor = t;
+}
+function stepMeteors(dt) {
+  for (const m of meteors) {
+    if (m.age >= m.life) continue;
+    m.age += dt;
+    if (m.age >= m.life) { m.g.setAttribute('opacity', 0); continue; }
+    const d = m.sp * m.age, hx = m.x + m.dx * d, hy = m.y + m.dy * d, L = Math.min(m.L, d);
+    const tx = hx - m.dx * L, ty = hy - m.dy * L, px = -m.dy * 1.1, py = m.dx * 1.1;
+    m.tail.setAttribute('d', `M${tx.toFixed(1)} ${ty.toFixed(1)} L${(hx + px).toFixed(1)} ${(hy + py).toFixed(1)} L${(hx - px).toFixed(1)} ${(hy - py).toFixed(1)}Z`);
+    m.head.setAttribute('cx', hx.toFixed(1)); m.head.setAttribute('cy', hy.toFixed(1));
+    const u = m.age / m.life;
+    m.g.setAttribute('opacity', (smooth(clamp(u / .15, 0, 1)) * smooth(clamp((1 - u) / .35, 0, 1)) * .95).toFixed(2));
+  }
+}
+
+// Moths round the fire
+const moths = Array.from({ length: 3 }, (_, i) => {
+  const n = mk('g', {}, $('moths'));
+  n.innerHTML = '<ellipse cx="-1.7" rx="1.9" ry="1.2"/><ellipse cx="1.7" rx="1.9" ry="1.2"/>';
+  return { n, a: i * 2.1, d: i % 2 ? 1 : -1, p: rnd(0, 6) };
+});
+
+// Echidna spines: a cream quill with a dark tip. One set on its back, one all round for a ball.
+function quills(cx, cy, rx, ry, a0, a1, n, L) {
+  let q = '', tip = '';
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i + .5) / n + rnd(-.05, .05), c = Math.cos(a), sn = Math.sin(a), f = v => v.toFixed(1);
+    q += `M${f(cx + rx * .78 * c)} ${f(cy + ry * .78 * sn)}L${f(cx + (rx + L) * c)} ${f(cy + (ry + L) * sn)}`;
+    const r2 = rnd(.3, .62), b = a + rnd(-.25, .25);
+    q += `M${f(cx + rx * r2 * Math.cos(b))} ${f(cy + ry * r2 * Math.sin(b))}l${f(3 * Math.cos(b))} ${f(3 * Math.sin(b))}`;
+    tip += `M${f(cx + (rx + L) * c)} ${f(cy + (ry + L) * sn)}L${f(cx + (rx + L + 2) * c)} ${f(cy + (ry + L + 2) * sn)}`;
+  }
+  return [q, tip];
+}
+[['ecSp1', 'ecTip1', quills(-1, -7, 14, 8, Math.PI * 1.04, Math.PI * 1.9, 20, 4)],
+ ['ecSp2', 'ecTip2', quills(0, -11, 10, 10, 0, Math.PI * 2, 26, 4)]].forEach(([a, b, [q, tip]]) => { $(a).setAttribute('d', q); $(b).setAttribute('d', tip); });
+
+// Taps. Each action runs on its own clock: seconds since the tap.
+const act = { platy: 5 };                // the platypus first dives 10 s in
+const since = k => act[k] ?? 1e9;
+let plT = 0, plDiveX = 80, qXnow = 80, ecT = 0, auroraK = 0;
+function tap(k) {
+  if (k === 'sky') { const t = performance.now() / 1000; shoot(t); shoot(t); }
+  if (k === 'platy') { if (since('platy') < 2.4) return; plDiveX = qXnow; }
+  if ((k === 'pad' && since('pad') < 2.2) || (k === 'possum' && since('possum') < 3.3) || (k === 'wombat' && since('wombat') < 1.6)) return;
+  if ((k === 'ech' && since('ech') < 3) || (k === 'sky' && since('sky') < 9)) { act[k] = Math.min(act[k], k === 'sky' ? 1.2 : .3); return; }
+  act[k] = 0;
+  if (k === 'fire') flare();
+}
+const rot = (p, c, a) => { const r = a * Math.PI / 180, dx = p[0] - c[0], dy = p[1] - c[1];
+  return [c[0] + dx * Math.cos(r) - dy * Math.sin(r), c[1] + dx * Math.sin(r) + dy * Math.cos(r)].map(v => v.toFixed(1)).join(' '); };
+const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+const env = (x, a, b, len) => smooth(clamp(x / a, 0, 1)) * smooth(clamp((len - x) / b, 0, 1));   // rise over a, fall over b, ends at len
+
+// The guitarist, seated, with the seat at (0,0)
+const box = headBox('middle', 50);
+// The neck, with real fret spacing. Ocean is in open C tuning (C G C G C E) with a capo
+// at fret 4, so the strings sound E2 B2 E3 B3 E4 G#4: the key of the song.
+const NUT = 114, SCALE = 130, BRIDGE = NUT - SCALE, CAPO = 4;
+const fretX = k => NUT - SCALE * (1 - 2 ** (-k / 12));
+const stopX = n => fretX(CAPO + n) + .3 * (fretX(CAPO + n - 1) - fretX(CAPO + n));   // fingertip just behind fret n above the capo
+const strY = s => -3 + 1.2 * s;                                                      // string 0 is the low E, at the top of the neck
+const hatY = -54, hw = box.w * 0.53;
+$('jb').innerHTML = `
+  <rect x="-21" y="-4" width="19" height="17" rx="7" fill="${DENIM}"/><rect x="2" y="-4" width="19" height="17" rx="7" fill="${DENIM}"/>
+  <rect x="-20" y="8" width="11" height="34" rx="4" fill="${DENIM}"/>
+  <rect x="-21" y="34" width="13" height="6" rx="2" fill="#5a7aa6"/><ellipse cx="-16" cy="45" rx="8.5" ry="5" fill="#4a3a2c"/>
+  <g id="footR"><rect x="9" y="8" width="11" height="34" rx="4" fill="${DENIM}"/><rect x="8" y="34" width="13" height="6" rx="2" fill="#5a7aa6"/><ellipse cx="16" cy="45" rx="8.5" ry="5" fill="#4a3a2c"/></g>
+  <g id="torso">
+    <path d="M-16 0 L16 0 L20 -46 Q0 -54 -20 -46 Z" fill="#8a3b2e"/>
+    <path d="M-16 -2 L16 -2 M-18 -24 L18 -24 M-6 0 L-8 -50 M7 0 L8 -50" stroke="#6e2c22" stroke-width="2" fill="none"/>
+    <path d="M-6 -51 L0 -42 L6 -51 Z" fill="${SKIN}"/>
+    <rect x="-4.5" y="-61" width="9" height="12" fill="${SKIN}"/>
+    <g id="head" transform="translate(0 -56)">
+      ${headImg('middle', 50)}
+      <path d="M${-hw + 3} ${hatY} Q${-hw + 6} ${hatY - 34} ${hw * .3} ${hatY - 40} Q${hw + 14} ${hatY - 40} ${hw + 20} ${hatY - 18} Q${hw * .9} ${hatY - 26} ${hw - 4} ${hatY}" fill="#d22b2b"/>
+      <rect x="${-hw}" y="${hatY - 6}" width="${hw * 2}" height="11" rx="5.5" fill="#fffaf0"/>
+      <circle cx="${hw + 20}" cy="${hatY - 16}" r="6" fill="#fffaf0"/>
+    </g>
+    <!-- The fretting arm is behind the guitar: the palm sits under the neck and the thumb shows over the top edge -->
+    <g id="armF" transform="translate(17 -46)">
+      <line y2="24" stroke="#8a3b2e" stroke-width="9.5" stroke-linecap="round"/>
+      <g id="foreF" transform="translate(0 24)"><line y2="27" stroke="${SKIN}" stroke-width="8" stroke-linecap="round"/><circle cy="28" r="4.7" fill="${SKIN}"/></g>
+    </g>
+    <circle id="thumbF" r="1.9" fill="${SKIN}" stroke="#b77a5f" stroke-width=".4"/>
+    <g id="guitar" transform="translate(-4 -6) rotate(-28)">
+      <ellipse cx="-6" cy="0" rx="22" ry="25" fill="#d9984f" stroke="#5e341a" stroke-width="2"/>
+      <ellipse cx="22" cy="0" rx="16" ry="19" fill="#d9984f" stroke="#5e341a" stroke-width="2"/>
+      <rect x="2" y="-17" width="14" height="34" fill="#d9984f"/>
+      <circle cx="13" cy="0" r="7" fill="#2a1a10"/>
+      <rect x="-19" y="-9" width="6" height="18" rx="2" fill="#4a2a16"/>
+      <rect x="33" y="-4.5" width="81" height="9" fill="#5e341a"/>
+      ${Array.from({ length: 16 }, (_, i) => `<line x1="${fretX(i + 1).toFixed(2)}" y1="-4.5" x2="${fretX(i + 1).toFixed(2)}" y2="4.5" stroke="#c9b48e" stroke-width=".4"/>`).join('')}
+      ${[3, 5, 7, 9, 15].map(k => `<circle cx="${((fretX(k - 1) + fretX(k)) / 2).toFixed(2)}" cy="0" r=".75" fill="#ead9b8"/>`).join('')}
+      ${[-2.4, 2.4].map(y => `<circle cx="${((fretX(11) + fretX(12)) / 2).toFixed(2)}" cy="${y}" r=".75" fill="#ead9b8"/>`).join('')}
+      <path d="M114 -6 L134 -8 L134 8 L114 6 Z" fill="#3e2412"/>
+      ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${118 + i * 3}" cy="${i % 2 ? 9 : -9}" r="1.6" fill="#ddd"/>`).join('')}
+      ${[-3, -1.8, -.6, .6, 1.8, 3].map(y => `<line x1="-16" y1="${y}" x2="114" y2="${y}" stroke="#efe7d8" stroke-width=".45"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5].map(s => `<path id="vib${s}" fill="none" stroke="#fff4c8" stroke-width=".7" stroke-linecap="round" opacity="0"/>`).join('')}
+      <rect x="${(fretX(CAPO) + .3).toFixed(2)}" y="-5.8" width="2.6" height="11.6" rx="1.1" fill="#1d1a18"/>
+      <rect x="${(fretX(CAPO) + .5).toFixed(2)}" y="-9.2" width="2.2" height="3.8" rx=".8" fill="#2e2a26"/>
+      ${[0, 1, 2, 3].map(k => `<line id="fingO${k}" stroke="#b77a5f" stroke-width="2.5" stroke-linecap="round"/><line id="fing${k}" stroke="${SKIN}" stroke-width="1.7" stroke-linecap="round"/>`).join('')}
+      <circle id="hspark" r="1.4" fill="#fffbe6" opacity="0"/>
+    </g>
+    <g id="armS" transform="translate(-17 -46)">
+      <line y2="22" stroke="#8a3b2e" stroke-width="9.5" stroke-linecap="round"/>
+      <g id="foreS" transform="translate(0 22)"><line y2="24" stroke="${SKIN}" stroke-width="8" stroke-linecap="round"/><circle cy="25" r="5.4" fill="${SKIN}"/></g>
+    </g>
+  </g>`;
+
+// Two-bone reach: point an arm from shoulder S at target T.
+const deg = r => r * 180 / Math.PI;
+const dirAngle = (dx, dy) => deg(Math.atan2(-dx, dy));
+function reach(armId, foreId, S, T, a, b) {
+  const dx = T[0] - S[0], dy = T[1] - S[1], d = clamp(Math.hypot(dx, dy), 1, a + b - .01);
+  const base = Math.atan2(dy, dx), al = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
+  const e1 = [S[0] + a * Math.cos(base + al), S[1] + a * Math.sin(base + al)];
+  const e2 = [S[0] + a * Math.cos(base - al), S[1] + a * Math.sin(base - al)];
+  const E = e1[1] > e2[1] ? e1 : e2;
+  const up = dirAngle(E[0] - S[0], E[1] - S[1]), lo = dirAngle(T[0] - E[0], T[1] - E[1]);
+  $(armId).setAttribute('transform', `translate(${S[0]} ${S[1]}) rotate(${up.toFixed(1)})`);
+  $(foreId).setAttribute('transform', `translate(0 ${a}) rotate(${(lo - up).toFixed(1)})`);
+}
+const G = [-4, -6], GA = -28 * Math.PI / 180;
+const onGuitar = (x, y) => [G[0] + x * Math.cos(GA) - y * Math.sin(GA), G[1] + x * Math.sin(GA) + y * Math.cos(GA)];
+
+// The video opens with a logo and a short silence. The guitar comes in at 5.35 s
+// with one ringing strike (E notes: 165, 330, 660, 990 Hz), and the riff starts at
+// 7.97 s. Both are measured from the video's sound. Johnny strikes at 5.35 s.
+const START = 5.3;
+const guitarOn = (st, s) => st.playing && s >= START;
+// Ocean's first minute, charted note by note from the video's sound. NOTES are
+// note starts (ms) and NSTR their strength (0-9); LEVEL is loudness every 0.25 s
+// from 5.25 s (0-20). After the chart, Johnny strums on a steady count.
+const NOTES = [5351,5501,5611,5756,6756,7971,8041,8231,8491,8641,8781,8971,9156,9296,9501,9606,9696,9841,9966,10081,10196,10271,10421,10506,10626,10721,10831,10971,11066,11201,11481,11721,11846,11981,12106,12211,12341,12586,12661,12866,13016,13181,13351,13521,13951,14291,14486,14681,14901,15091,15276,15456,15561,15661,15746,15891,16001,16136,16246,16526,16601,16701,16836,16986,17156,17306,17496,17596,17716,17866,17996,18196,18376,18586,18776,18856,18946,19086,19336,19576,19936,20056,20146,20236,20516,20816,20936,21186,21376,21476,21596,21826,22046,22246,22476,22736,22856,22946,23176,23396,23486,23556,23646,24746,25176,25256,25376,25476,25616,25736,25816,25906,25996,26166,26256,26446,26596,26806,26936,27116,27226,27356,27436,27606,27816,27986,28226,28306,28436,28606,28866,28986,29076,29256,29416,29496,29616,29866,29936,30026,30236,30346,30526,30666,30776,30856,30976,31146,31256,31356,31466,31576,31736,31856,32036,32146,32256,32416,32516,32596,32726,32836,33006,33106,33176,33296,33386,33456,33666,33736,33836,33936,34036,34136,34216,34296,34496,34666,34766,34956,35186,35256,35326,35426,35496,35596,35796,36046,36236,36356,36586,36696,36816,36886,36986,37076,37196,37316,37386,37506,37616,37696,37846,37976,38116,38226,38366,38516,38616,38796,38936,39066,39196,39276,39386,39486,39566,39666,39766,39866,39976,40076,40176,40316,40436,40606,40756,40896,41246,41336,41416,41516,41596,41676,41766,41966,42046,42336,42536,42776,42936,43066,43196,43336,43456,43626,43886,44076,44246,44406,44566,44716,44816,44946,45016,45196,45396,45546,45676,45796,45896,45976,46066,46186,46356,46546,46666,46796,46896,46996,47086,47196,47266,47476,47646,47916,48006,48146,48336,48416,48726,48906,49066,49206,49336,49526,49746,49816,49996,50256,50326,50416,50506,50656,50826,50986,51116,51236,51316,51476,51666,51776,52076,52176,52336,52426,52546,52756,52876,52946,53036,53136,53356,53446,53566,53666,53756,53846,53956,54026,54166,54636,54806,54936,55086,55326,55496,55736,55856,56116,56206,56296,56426,56636,56856,57046,57256,57326,57476,57576,57736,57836,57966,58036,58196,58366,58486,58636,59016,59176];
+const NSTR = '96942967985495679587566566555596695955323344223122598695655939655454666554944649433573352435355223332416896866357465574695366863679345643547653424447643445375454644536546474454867956755644743644335446455445546754534635474744676496444445546373465475574493774565455865443573874454864543943738546643956564944739545947346456558566484646497345545374954479';
+const LEVEL = 'APLMJIFFFBALQMLIKEHGJKIIEDGJJFHBEACAABAAANPMJFLGCHMJKFGLKJLIHDAHFGCCDFACCBBAAAAFLLMLIGIGKEGHHJJFIEGAEHGFAEIFGHIFEHHKJJNQJMNMMKKGGFGIGFGGHHGJHKHLIMMKIHIJJGIJHIHJJEBHJJJHGKIFEFEDDHFGCHHHKKFFHIHIGGGIKJJJHHIHGHGFDDJHMIECIDA';
+const CHART_END = 59.48;
+function noteAt(ms) {                  // index of the last note at or before ms
+  let lo = 0, hi = NOTES.length - 1;
+  if (ms < NOTES[0]) return -1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (NOTES[mid] <= ms) lo = mid; else hi = mid - 1; }
+  return lo;
+}
+// The picking hand crosses the strings exactly on each note, down then up,
+// and swings wider on stronger notes. Long gaps: swing out, wait, come back in.
+function pick(ms) {
+  const i = noteAt(ms);
+  if (i < 0) return 0;
+  const t0 = NOTES[i], t1 = i + 1 < NOTES.length ? NOTES[i + 1] : t0 + 400, g = t1 - t0, x = ms - t0;
+  const a = (.55 + .45 * +NSTR[i] / 9) * (i % 2 ? -1 : 1);
+  if (g <= 500) return a * Math.sin(Math.PI * clamp(x / g, 0, 1));
+  return a * (x < 200 ? Math.sin(Math.PI / 2 * x / 200) : t1 - ms < 200 ? Math.sin(Math.PI / 2 * Math.max(0, t1 - ms) / 200) : 1);
+}
+const levelAt = s => { const k = clamp((s - 5.25) / .25, 0, LEVEL.length - 1), j = Math.floor(k), j2 = Math.min(j + 1, LEVEL.length - 1);
+  return lerp(LEVEL.charCodeAt(j) - 65, LEVEL.charCodeAt(j2) - 65, k - j) / 20; };
+// The fretting hand, charted from the same notes. Each note's pitch was read from the
+// video's sound and placed on a string and fret of this tuning, with the hand moving as
+// little as it can. The sound puts it in first position, then up at the 12th fret for
+// harmonics (27.6-35.3 s: notes with no odd overtones), back down, up to frets 7-10
+// (42-47 s), and down again. FS: string (0 = low E). FN: fret above the capo, base 36
+// (0 = open). FH: hand position (index finger on fret FH+1). FX: 1 = harmonic.
+const FS = '23242243542544251334333244452225224542242421422112211224425222220352252252411112212202222242212124221242124422022323432444542333335032023503525245353252032323453034032255305245234555422234225215534245035205405232422205035045435242210040255325324253353051355532444535125441444254553531530235532532515432304323224333231243224332424353333033225302242442';
+const FN = '000000003000020000404200202024002023200002002200000020020005002440020320020002400000000200000220000000000000402020000000020c0a00accbc0b0cc9cc0c00cccc0c00c0c0c0cc0c00c00ccc0c00c0c0ccc000000001041100001001001001000000001001001001000000022077707700077077070708000000077007200200050554340342043340340343500005000000020020050000020505050024042000002020220';
+const FH = '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111188888888888888888888888888888888888888888888888888888888888000000000000000000000000000000000000000000000000000000066666666666666666666666666666666111111111111111111111111111111111111111111111111111111111111111111111111111111111';
+const FX = '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000011010001101101001111010010101011010010011101001010111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
+const chartNote = i => ({ T: NOTES[i], s: +FS[i], n: parseInt(FN[i], 36), h: parseInt(FH[i], 36), x: FX[i] === '1', k: +NSTR[i] });
+// After the chart there is no sound to read, so his own phrases from the first minute
+// play on, one note per strum crossing, a note per quarter beat.
+const LOOP0 = 5, LOOPN = NOTES.length - LOOP0;
+function notesNear(ms, rate) {
+  const out = [], lo = ms - 700, hi = ms + 200;
+  if (lo < CHART_END * 1000) {
+    for (let i = Math.max(0, noteAt(lo)); i < NOTES.length && NOTES[i] <= hi; i++) if (NOTES[i] >= lo) out.push(chartNote(i));
+  }
+  if (hi >= CHART_END * 1000) {
+    const per = 60000 / BPM / (2 * rate);                    // ms between strum crossings
+    for (let k = Math.ceil(Math.max(lo, CHART_END * 1000) / per); k * per <= hi; k++) {
+      const c = chartNote(LOOP0 + Math.floor(k * 2 / rate) % LOOPN);
+      c.T = k * per; out.push(c);
+    }
+  }
+  return out;
+}
+const handX = h => (stopX(h + 1) + stopX(h + 4)) / 2;
+const finger = c => c.n === 0 ? -1 : clamp(c.n - c.h - 1, 0, 3);
+// Where the hand, the four fingers and the six strings are at time ms
+function fretting(ms, rate) {
+  const L = notesNear(ms, rate);
+  let i = -1; while (i + 1 < L.length && L[i + 1].T <= ms) i++;
+  const cur = L[i] || L[0], nxt = L[i + 1];
+  let hx = handX(cur ? cur.h : 1), lift = 0;
+  if (cur && nxt && nxt.h !== cur.h) {                        // shift just before the next note
+    const d = Math.min(160, (nxt.T - cur.T) * .7), u = clamp((ms - (nxt.T - d)) / d, 0, 1);
+    hx = lerp(handX(cur.h), handX(nxt.h), smooth(u)); lift = Math.sin(Math.PI * u);
+  }
+  const fingers = [null, null, null, null];
+  L.forEach((c, j) => {
+    const f = finger(c); if (f < 0) return;
+    const start = c.T - (c.x ? 60 : 70);
+    let end = c.T + (c.x ? 140 : 650);
+    for (let q = j + 1; q < L.length; q++) {
+      const o = L[q];
+      if (o.s === c.s || finger(o) === f) { end = Math.min(end, o.T - 30); break; }
+      if (o.h !== c.h) { end = Math.min(end, o.T - 120); break; }
+    }
+    if (ms >= start && ms < end) fingers[f] = { c, p: smooth(clamp((ms - start) / 50, 0, 1)) * smooth(clamp((end - ms) / 60, 0, 1)) };
+  });
+  const strings = [0, 1, 2, 3, 4, 5].map(s => { let last = null; for (const c of L) if (c.s === s && c.T <= ms) last = c; return last; });
+  return { h: cur ? cur.h : 1, hx, lift, fingers, strings };
+}
+let lastStrong = -1e9;
+function intensity(st, ms) {
+  if (!guitarOn(st, ms / 1000)) return .15;
+  if (ms / 1000 < CHART_END) return clamp(.25 + levelAt(ms / 1000) * 1.1, .2, 1);
+  const f = ms / (st.dur || 724000);
+  return f < .14 ? .35 : f < .6 ? .35 + .6 * (f - .14) / .46 : f < .87 ? 1 : .45;
+}
+
+const BPM = 100, headSpring = spring(110, 7), wombatSpring = spring(90, 6), devilSpring = spring(100, 7), possumSpring = spring(60, 6);
+let last = performance.now(), I = .15, spawn = 0;
+const clock = musicClock({ videoId: 'jdYJf_ybyVo', embedEl: $('embed'), onChange });
+let view = { x: 0, y: 0, w: 400, h: 470 };
+// On a tall phone the gums at the edges may be cut a little, so the rest shows bigger
+const refit = fullStage({ stage: $('stage'), svg: $('scene'), safe: (W, H) => W / H < .7 ? [26, 0, 348, 470] : [0, 0, 400, 470], onFit: v => {
+  view = v;
+  $('canopy').setAttribute('transform', `translate(0 ${Math.min(0, v.y).toFixed(1)})`);
+  pin($('play'), $('scene'), 96, 92, 72);
+} });
+
+function frame(now) {
+  const dt = clamp((now - last) / 1000, 0, .05); last = now;
+  const t = now / 1000, st = clock.st, playing = st.playing, ms = clock.now();
+  const amp = reduced ? .35 : 1;
+  I = lerp(I, intensity(st, ms), clamp(dt * 1.5, 0, 1));
+  const on = guitarOn(st, ms / 1000), charted = on && ms / 1000 < CHART_END;
+  const beat = on ? ms / 1000 * BPM / 60 : t * .4;
+  const n = charted ? noteAt(ms + 20) : -1;               // 20 ms ahead: the frame shows a moment later
+  if (lastStrong > ms + 100) lastStrong = -1e9;            // after a seek back
+  if (n >= 0 && +NSTR[n] >= 6) lastStrong = Math.max(lastStrong, NOTES[n]);
+  const b = charted ? Math.floor(n / 4) : Math.floor(beat), f = beat - Math.floor(beat);
+  const pulse = charted ? Math.exp(-Math.max(0, ms - lastStrong) / 1000 * 6) : on ? Math.exp(-f * 6) : 0;
+
+  // Fire: flicker always, grows with the song, flares on the beat
+  for (const k in act) act[k] += dt;
+  const fk = Math.exp(-since('fire') * 2.2);
+  [['f0', 1], ['f1', 1.3], ['f2', 1.7]].forEach(([id, k], i) => {
+    const fl = Math.sin(t * 9 * k + i) * .5 + Math.sin(t * 15.3 * k + i * 2) * .5;
+    const sy = .75 + .55 * I + .12 * fl * amp + .18 * pulse * I * amp + .55 * fk, sx = 1 + .06 * fl * amp + .15 * I + .12 * fk;
+    $(id).setAttribute('transform', `scale(${sx.toFixed(3)} ${sy.toFixed(3)})`);
+  });
+  $('glow').setAttribute('opacity', (.12 + .14 * I + .03 * Math.sin(t * 11) + .2 * fk).toFixed(3));
+  $('glow2').setAttribute('opacity', (.05 + .07 * I).toFixed(3));
+  spawn += dt * (3 + 22 * I) * amp;
+  for (const s of sparks) {
+    if (s.life <= 0 && spawn >= 1) { spawn -= 1; s.life = rnd(.8, 1.8); s.x = 262 + rnd(-10, 10); s.y = 400; s.vx = rnd(-12, 12); s.vy = -rnd(30, 60) * (.6 + I); }
+    if (s.life > 0) {
+      s.life -= dt; s.x += (s.vx + Math.sin(t * 3 + s.y * .05) * 10) * dt; s.y += s.vy * dt;
+      s.n.setAttribute('cx', s.x.toFixed(1)); s.n.setAttribute('cy', s.y.toFixed(1));
+      s.n.setAttribute('opacity', clamp(s.life, 0, 1).toFixed(2));
+    }
+  }
+  spawn = Math.min(spawn, 2);
+
+  // Bush: trees sway, lake glints, stars and lights twinkle
+  treeGroups.forEach(({ crown, pivot, amp: k, p }) => crown.setAttribute('transform', `rotate(${(Math.sin(t * .8 + p) * k * amp).toFixed(2)} ${pivot[0]} ${pivot[1].toFixed(1)})`));
+  ripples.forEach(r => {
+    const j = Math.sin(t * 1.3 + r.p) * 3;
+    r.l.setAttribute('x1', (r.x + j).toFixed(1)); r.l.setAttribute('x2', (r.x + r.w + j).toFixed(1));
+    r.l.setAttribute('y1', r.y); r.l.setAttribute('y2', r.y);
+    r.l.setAttribute('opacity', (.25 + .5 * Math.abs(Math.sin(t * .9 + r.p))).toFixed(2));
+  });
+  stars.forEach((s, i) => { if (i % 3 === 0) s.setAttribute('opacity', (.5 + .5 * Math.sin(t * 1.4 + i)).toFixed(2)); });
+  bulbs.forEach((c, i) => c.setAttribute('opacity', on ? ((i + b) % 4 === 0 ? 1 : .45) : (.6 + .4 * Math.sin(t * 2 + i)).toFixed(2)));
+
+  // Player: rock, strum, slide along the neck
+  const rock = Math.sin(Math.PI * beat / 2) * (1 + 2.5 * I) * amp;
+  $('torso').setAttribute('transform', `rotate(${rock.toFixed(2)} 0 0)`);
+  const rate = I > .75 ? 4 : 2;
+  const sw = (charted ? pick(ms + 20) : on ? Math.sin(beat * rate * Math.PI * 2) : 0) * (5 + 6 * I) * amp;
+  const [hx, hy] = onGuitar(-2, 0);
+  // Tap Johnny: a power strum. The hand goes up high, holds, then slams down across the strings
+  // and the fire flares.
+  const jk = since('jb'), raise = jk < .35 ? smooth(jk / .35) : jk < .6 ? 1 : jk < .72 ? 1 - ((jk - .6) / .12) ** 2 : 0;
+  if (jk >= .72 && jk - dt < .72) { act.fire = 0; flare(); }
+  const slam = jk >= .72 ? Math.exp(-(jk - .72) * 7) : 0;
+  const st0 = [hx - 4 + sw * .47, hy - 2 + sw * .88];
+  reach('armS', 'foreS', [-17, -46], [lerp(st0[0], -46, raise), lerp(st0[1], -88, raise)], 22, 26);
+  $('footR').setAttribute('transform', `translate(0 ${(-3.2 * (on ? 1 - pulse : 0) * amp).toFixed(2)})`);
+  // Fretting hand: palm under the neck, fingers curl up onto the strings, thumb over the top
+  const fr = on ? fretting(ms + 20, rate) : { h: 1, hx: handX(1), lift: 0, fingers: [null, null, null, null], strings: [] };
+  const [fgx, fgy] = onGuitar(fr.hx, 7.4 + 1.2 * fr.lift);
+  reach('armF', 'foreF', [17, -46], [fgx, fgy], 24, 28);
+  const [thx, thy] = onGuitar(fr.hx + 1.2, -5.2 - .5 * fr.lift);
+  $('thumbF').setAttribute('cx', thx.toFixed(2)); $('thumbF').setAttribute('cy', thy.toFixed(2));
+  for (let k = 0; k < 4; k++) {
+    const restX = stopX(fr.h + 1 + k), F = fr.fingers[k];
+    const bx = lerp(restX, fr.hx, .3), by = 5.8 + 1.2 * fr.lift;         // each finger waits under its own fret
+    let tx = lerp(bx, restX, .6), ty = 3.6 + fr.lift;
+    if (F) { const px = F.c.x ? fretX(CAPO + F.c.n) : stopX(F.c.n); tx = lerp(restX, px, F.p); ty = lerp(ty, strY(F.c.s), F.p); }
+    for (const id of ['fingO' + k, 'fing' + k]) {
+      const e = $(id); e.setAttribute('x1', bx.toFixed(2)); e.setAttribute('y1', by.toFixed(2)); e.setAttribute('x2', tx.toFixed(2)); e.setAttribute('y2', ty.toFixed(2));
+    }
+  }
+  // Each string glows and shakes from where it is stopped to the bridge, then fades
+  let spark = 0, sx = 0, sy = 0;
+  for (let s = 0; s < 6; s++) {
+    const c = fr.strings[s], e = $('vib' + s);
+    const dk = c ? Math.exp(-(ms + 20 - c.T) / 420) : 0;
+    if (dk < .04) { e.setAttribute('opacity', 0); continue; }
+    const x0 = c.n && !c.x ? fretX(CAPO + c.n) : fretX(CAPO), x1 = BRIDGE, y = strY(s);
+    const a = (.35 + .45 * c.k / 9) * dk * amp * Math.sin(t * 61 + s * 1.7);
+    if (c.x) {                                       // a harmonic rings in two halves, with a node at the touch point
+      const xm = (x0 + x1) / 2;
+      e.setAttribute('d', `M${x0.toFixed(1)} ${y} Q${((x0 + xm) / 2).toFixed(1)} ${(y + a).toFixed(2)} ${xm.toFixed(1)} ${y} Q${((xm + x1) / 2).toFixed(1)} ${(y - a).toFixed(2)} ${x1} ${y}`);
+      const e2 = Math.exp(-(ms + 20 - c.T) / 200); if (e2 > spark) { spark = e2; sx = fretX(CAPO + c.n); sy = y; }
+      if (c.T > lastHarm) { lastHarm = c.T; if (t - lastMeteor > 1) shoot(t); }
+    } else e.setAttribute('d', `M${x0.toFixed(1)} ${y} Q${((x0 + x1) / 2).toFixed(1)} ${(y + a).toFixed(2)} ${x1} ${y}`);
+    e.setAttribute('opacity', (.25 + .75 * dk).toFixed(2));
+  }
+  const hs = $('hspark');
+  hs.setAttribute('opacity', (spark * .9).toFixed(2)); hs.setAttribute('cx', sx.toFixed(1)); hs.setAttribute('cy', sy); hs.setAttribute('r', (1 + 1.6 * (1 - spark)).toFixed(2));
+  const a = headSpring(rock * 1.6 + pulse * (3 + 6 * I) * amp - 7 * raise + 14 * slam, dt);
+  $('head').setAttribute('transform', `translate(0 -56) rotate(${a.toFixed(2)})`);
+
+  // The wombat nods along. Tap: zoomies, out and back with little hops.
+  const w = wombatSpring(on ? pulse * 10 * amp : Math.sin(t * 1.2) * 2, dt);
+  $('wHead').setAttribute('transform', `translate(-26 ${(-8 + w * .25).toFixed(2)}) rotate(${w.toFixed(2)})`);
+  const wk = since('wombat');
+  let wX = 0, wY = 0, wS = 0, wF = 1;
+  if (wk < 1.6) {
+    const k = wk / 1.6, h = Math.abs(Math.sin(4 * Math.PI * k));
+    wX = -16 * Math.sin(2 * Math.PI * k) * amp; wY = -7 * h * amp; wS = h < .3 ? (.3 - h) * .3 * amp : 0; wF = Math.cos(2 * Math.PI * k) >= 0 ? 1 : -1;
+  }
+  $('wombat').setAttribute('transform', `translate(${(338 + wX).toFixed(1)} ${(440 + wY).toFixed(1)}) scale(${(wF * (1 + wS)).toFixed(3)} ${(1 - wS).toFixed(3)})`);
+  $('hit-wombat').setAttribute('cx', (335 + wX).toFixed(1));
+
+  // Tasmanian devil: nods on the strong notes. Tap: the famous yawn, and its ears flush red.
+  const dk = since('devil'), yawn = dk < 1.8 ? env(dk, .35, .4, 1.8) : 0, flush = dk < 3.6 ? env(dk, .3, 1.5, 3.6) : 0;
+  const db = devilSpring(on ? pulse * 8 * amp : Math.sin(t * 1.6) * 1.5, dt), up = -24 * yawn, dn = 32 * yawn;
+  $('dHead').setAttribute('transform', `translate(14 -21) rotate(${(db - 10 * yawn).toFixed(2)})`);
+  $('dTop').setAttribute('transform', `rotate(${up.toFixed(1)} 3 2.5)`);
+  $('dJaw').setAttribute('transform', `rotate(${dn.toFixed(1)} 3 2.5)`);
+  $('dMouth').setAttribute('d', `M3 2.5 L${rot([18.5, 1.5], [3, 2.5], up)} L${rot([16.5, 3.5], [3, 2.5], dn)} Z`);
+  const ear = mix('#a8686c', '#ff2d2d', flush);
+  $('dEar1').setAttribute('fill', ear); $('dEar2').setAttribute('fill', ear);
+
+  // Pademelon: ears flick on the strong notes, and it nibbles now and then. Tap: two hops out, two back.
+  const pk = since('pad');
+  let pX = 0, pY = 0, pF = 1, air = 0;
+  if (pk < 2.2) {
+    const out = pk < 1.1, leg = (out ? pk : pk - 1.1) / 1.1, hop = Math.min(1, Math.floor(leg * 2)), hk = leg * 2 - hop, xk = (hop + smooth(hk)) / 2;
+    air = Math.sin(Math.PI * hk); pX = (out ? -xk : xk - 1) * 40 * amp; pY = -air * 12 * amp; pF = out ? 1 : -1;
+  }
+  const nb = (t % 7) / 7, nib = pk < 2.2 ? 0 : nb > .78 ? Math.sin(Math.PI * (nb - .78) / .22) * amp : 0;
+  $('pad').setAttribute('transform', `translate(${(336 + pX).toFixed(1)} ${(386 + pY).toFixed(1)}) scale(${pF} 1)`);
+  $('padShadow').setAttribute('transform', `translate(0 ${(-pY).toFixed(1)}) scale(${(1 - air * .3).toFixed(2)})`);
+  $('pdBody').setAttribute('transform', `rotate(${(-12 * air - 18 * nib).toFixed(1)} 0 -4)`);
+  $('pdHead').setAttribute('transform', `translate(${(-7 - 2 * nib).toFixed(1)} ${(-29 + 6 * nib).toFixed(1)}) rotate(${(-30 * nib).toFixed(1)})`);
+  const pe = (on ? 16 * pulse : 6 * Math.max(0, Math.sin(t * 2.3)) ** 12) * amp;
+  $('pdEarF').setAttribute('transform', `rotate(${(-pe).toFixed(1)} 0 -3)`);
+  $('pdEarB').setAttribute('transform', `rotate(${(pe * .6).toFixed(1)} 3 -2)`);
+  $('hit-pad').setAttribute('cx', (332 + pX).toFixed(1)); $('hit-pad').setAttribute('cy', (368 + pY).toFixed(1));
+
+  // Echidna: wanders and sniffs. Tap: curls into a spiky ball, then uncurls.
+  const ek = since('ech'), curl = ek < 3 ? env(ek, .3, .5, 3) : 0;
+  ecT += dt * (1 - curl) * amp;
+  const eX = 9 * Math.sin(ecT * .25), eF = Math.cos(ecT * .25) >= 0 ? 1 : -1;
+  $('ech').setAttribute('transform', `translate(${(196 + eX).toFixed(1)} 459) scale(${eF} 1)`);
+  $('ecWalk').setAttribute('transform', `rotate(${(Math.sin(ecT * 7) * 2 * (1 - curl)).toFixed(2)})`);
+  $('ecFace').setAttribute('opacity', (1 - curl).toFixed(2));
+  $('ecFace').setAttribute('transform', `translate(${(-12 * curl).toFixed(1)} 0) rotate(${(-6 * pulse * amp).toFixed(1)} 14 -4)`);
+  $('ecBody').setAttribute('rx', lerp(15, 10.5, curl).toFixed(1)); $('ecBody').setAttribute('ry', lerp(9, 10.5, curl).toFixed(1)); $('ecBody').setAttribute('cy', lerp(-7, -11, curl).toFixed(1));
+  ['ecSp1', 'ecTip1'].forEach(id => $(id).setAttribute('opacity', (1 - curl).toFixed(2)));
+  $('ecBall').setAttribute('opacity', curl.toFixed(2));
+  $('ecBall').setAttribute('transform', `rotate(${(60 * curl).toFixed(1)} 0 -11)`);
+  $('hit-ech').setAttribute('cx', (198 + eX).toFixed(1));
+
+  // Platypus: swims to and fro at the lake's edge and dives now and then. Tap: it dives with a splash.
+  if (since('platy') > 15 && !reduced) tap('platy');
+  const qk = since('platy'), under = qk < 2.4 ? (qk < .3 ? qk / .3 : qk > 2 ? 1 - (qk - 2) / .4 : 1) : 0;
+  plT += dt * (under > .9 ? 3.5 : 1);
+  const qX = qXnow = 80 + 20 * Math.sin(plT * .3), qF = Math.cos(plT * .3) >= 0 ? -1 : 1;
+  $('plBody').setAttribute('transform', `translate(${qX.toFixed(1)} ${(251 + 5 * under).toFixed(1)}) scale(${qF * 1.25} 1.25)`);
+  $('plBody').setAttribute('opacity', (1 - under).toFixed(2));
+  const ring = qk < .9 ? [plDiveX, qk / .9, 16, .9] : qk > 2 && qk < 2.8 ? [qX, (qk - 2) / .8, 9, .7] : null;
+  $('plRing').setAttribute('opacity', ring ? ((1 - ring[1]) * ring[3]).toFixed(2) : 0);
+  if (ring) { $('plRing').setAttribute('cx', ring[0].toFixed(1)); $('plRing').setAttribute('cy', 252); $('plRing').setAttribute('rx', (2 + ring[2] * ring[1]).toFixed(1)); $('plRing').setAttribute('ry', (.7 + ring[2] * .18 * ring[1]).toFixed(2)); }
+  [...$('plDrops').children].forEach((c, i) => {
+    const k = qk / .7;
+    c.setAttribute('opacity', k < 1 ? (1 - k).toFixed(2) : 0);
+    if (k < 1) { c.setAttribute('cx', (plDiveX + (i - 2) * 9 * k).toFixed(1)); c.setAttribute('cy', (251 - 4 * (8 + 4 * (i % 2)) * k * (1 - k)).toFixed(1)); }
+  });
+  $('hit-platy').setAttribute('cx', qX.toFixed(1));
+
+  // Possum: watches from the gum, eyes shining in the fairy lights. Tap: it scurries up, looks about and comes back.
+  const ok = since('possum');
+  let climb = 0, moving = 0;
+  if (ok < 3.3) { climb = ok < .8 ? smooth(ok / .8) : ok < 2.2 ? 1 : 1 - smooth((ok - 2.2) / 1.1); moving = ok < .8 || ok > 2.2 ? 1 : 0; }
+  const poY = -78 * climb * amp;
+  $('possum').setAttribute('transform', `translate(51 ${(214 + poY).toFixed(1)})`);
+  $('poBody').setAttribute('transform', `rotate(${(5 * Math.sin(ok * 32) * moving).toFixed(1)} 0 5)`);
+  const look = possumSpring(climb > .99 ? 22 * Math.sin(ok * 4) : on ? rock * 2.5 : Math.sin(t * .7) * 6, dt);
+  $('poHead').setAttribute('transform', `translate(1 -9) rotate(${look.toFixed(1)})`);
+  $('poEyes').setAttribute('transform', `translate(0 -1) scale(1 ${t % 4.3 < .12 ? .15 : 1}) translate(0 1)`);
+  $('poTail').setAttribute('transform', `rotate(${(4 * Math.sin(t * 1.1) + rock).toFixed(1)} 0 12)`);
+  $('hit-possum').setAttribute('cy', (212 + poY).toFixed(1));
+
+  // Moths round the fire, faster as the song builds
+  moths.forEach(m => {
+    m.a += dt * (1.4 + 2.6 * I) * m.d * amp;
+    const r = 17 + 7 * Math.sin(t * .8 + m.p), fl = .25 + .75 * Math.abs(Math.sin(t * 28 + m.p));
+    m.n.setAttribute('transform', `translate(${(262 + r * Math.cos(m.a)).toFixed(1)} ${(390 + r * .55 * Math.sin(m.a) + 3 * Math.sin(t * 5 + m.p)).toFixed(1)}) scale(${fl.toFixed(2)} 1)`);
+  });
+
+  // Cockatoos fly over now and then
+  birdT += dt;
+  if (birdT > nextBird) { birdT = 0; nextBird = 10 * view.w / 400 + rnd(12, 24); birds.forEach(bd => { bd.drops = planDrops(); bd.px = 1e9; }); }
+  const fly = 10 * view.w / 400, bk = birdT / fly;          // same speed on any width
+  birds.forEach(bd => {
+    if (bk >= 1) { bd.g.setAttribute('opacity', 0); return; }
+    const f = Math.cos(t * 7.5 + bd.i * 1.3);
+    bd.g.setAttribute('opacity', 1);
+    const bx = lerp(view.x + view.w + 30, view.x - 60, bk) + bd.i * 24, by = 132 - bd.i * 9 + 4 * Math.sin(bk * 9 + bd.i) - 1.5 * f;
+    bd.g.setAttribute('transform', `translate(${bx.toFixed(1)} ${by.toFixed(1)})`);
+    for (const dx of bd.drops || []) if (bd.px > dx && bx <= dx) dropChoc(bx, by + 3);
+    bd.px = bx;
+    bd.wings.forEach((wg, j) => wg.setAttribute('transform', `scale(1 ${(j ? f : f * .8 + .15).toFixed(2)})`));
+  });
+
+  stepChoc(dt);
+  if (lastHarm > ms + 1000) lastHarm = -1e9;                 // after a seek back
+  nextMeteor -= dt;
+  if (nextMeteor <= 0) { shoot(t); nextMeteor = rnd(4, 11) * (reduced ? 2 : 1); }
+  stepMeteors(dt);
+
+  // Southern lights: tap the sky, or wait for the loudest part of the song
+  const ak = since('sky'), tapA = ak < 9 ? env(ak, 1.2, 2.5, 9) : 0;
+  const songA = on && !charted ? clamp((I - .8) / .15, 0, 1) * .8 : 0;
+  auroraK = lerp(auroraK, Math.max(tapA, songA), clamp(dt * 3, 0, 1));
+  $('aurora').setAttribute('opacity', (auroraK * (.9 + .1 * pulse)).toFixed(3));
+  if (auroraK > .005) aurora.forEach(au => au.n.setAttribute('d', curtain(au, t)));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+let sentDown = false;
+function onChange(playing, why) {
+  $('play').hidden = playing;
+  if (!playing) pin($('play'), $('scene'), 96, 92, 72);
+  if (why === 'local') { $('player').hidden = true; $('vhint').hidden = true; $('spotify').hidden = false; }
+  if (why === 'ready') { $('player').hidden = false; $('vhint').hidden = false; $('spotify').hidden = true; }
+  if (why === 'blocked') {          // this phone wants a tap on the video itself
+    $('vhint').textContent = 'Tap play on the video to start the song.';
+    $('player').scrollIntoView({ behavior: 'smooth', block: 'center' }); sentDown = true;
+  }
+  if (playing && sentDown) { sentDown = false; $('vhint').textContent = 'The song plays from this video.'; scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('hint').textContent = playing ? 'Tap the animals, the fire and the sky.' : why === 'blocked' ? 'Tap play on the video below.' : 'Tap the moon to play. Then tap the animals.';
+}
+$('play').addEventListener('click', () => clock.toggle());
+for (let i = 0; i < 5; i++) mk('circle', { r: 1.1, opacity: 0 }, $('plDrops'));
+$('hits').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.tap; if (k) tap(k); });
+$('hits').addEventListener('keydown', e => {
+  const k = e.target.dataset && e.target.dataset.tap;
+  if (k && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(k); }
+});
+for (const k of (new URLSearchParams(location.search).get('tap') || '').split(',')) if (k) setTimeout(() => tap(k), 300);
+personalise();
+}
+</script>
+</body>
+</html>

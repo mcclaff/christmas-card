@@ -1,0 +1,14 @@
+{
+  "site": "https://example.com",
+  "out": "site",
+  "private": ["a word that must never go public"],
+  "cards": [
+    { "kind": "engine", "path": "sam", "song": "square", "to": "Sam", "from": "Jo",
+      "video": "", "bpm": 120, "offset": 0,
+      "faces": [null, null, null],
+      "joke": { "label": "Jo's eggnog", "say": "Two cups and Jo sang the whole of Jingle Bell Rock twice", "fx": "note", "sound": "laugh" } },
+    { "kind": "bespoke", "path": "snowglobe", "page": "snowglobe.html", "common": "common.js" },
+    { "kind": "bespoke", "path": "bush", "page": "bush.html", "common": "common.js" },
+    { "kind": "maker", "path": "cards" }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas card maker</title>
+<meta name="claude:search" content="A Christmas card maker. Pick one of ten Christmas songs, put photos of friends' faces into the holes of a painted fairground board, type names and press play to watch cartoon performers dance to an original beat. Tap things on the card for actions. Also called a singing ecard, face-in-hole card or animated Christmas greeting.">
+<meta name="description" content="Pick a Christmas song, put their faces in the holes, press play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14382a;--ink:#fff3dc;--mute:#bcd0c0;--acc:#f4c84f;--deep:#0e2a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header,main,section{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:26px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;margin:0 0 6px}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:28px;align-items:start}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
+#card{width:100%;height:auto;display:block;border-radius:16px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#card .ph{touch-action:none;cursor:grab}
+#card [data-tap],#card [data-hole],#card .perf{cursor:pointer}
+#card :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:14px 0 0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#2a1215;font-weight:700;font-size:18px;padding:0 26px;min-width:120px}
+.bar p{margin:0;color:var(--mute);font-size:15px}
+aside h2{margin-top:2px}
+.songs{display:block;margin:0 0 22px;padding:0;border:0}
+.songs label{display:block;padding:9px 12px;margin:0 0 2px;border-radius:10px;cursor:pointer}
+.songs label:hover{background:var(--deep)}
+.songs input{position:absolute;opacity:0;width:1px;height:1px}
+.songs b{display:block;font-weight:650}
+.songs span{color:var(--mute);font-size:14px}
+.songs label:has(input:checked){background:var(--acc);color:#2a1215}
+.songs label:has(input:checked) span{color:#2a1215}
+.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 22px}
+.names label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:0;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.faces{display:grid;gap:12px}
+.face{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.thumb{width:56px;height:64px;border-radius:50%;background:#1d1416 center/cover no-repeat;box-shadow:inset 0 0 0 2px #d6b88a;padding:0;font-size:12px;line-height:1.1;color:var(--ink);font-family:Caveat,cursive;font-weight:700;font-size:13px}
+.face .who{font-size:15px}
+.face .who small{display:block;color:var(--mute);font-size:13px}
+.face input[type=range]{width:100%;accent-color:var(--acc);min-height:28px}
+.rm{background:var(--deep);padding:0 12px;font-size:14px}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+section{padding-top:44px}
+.idea{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:880px){.idea{grid-template-columns:minmax(0,1fr)}}
+.idea p{margin:0 0 12px}
+.idea ul{margin:0;padding-left:20px}
+.idea li{margin:0 0 6px}
+.idea a,.make a{color:var(--acc)}
+.make ol{padding-left:22px;max-width:68ch}
+.make li{margin:0 0 10px}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:0;border-radius:10px;padding:12px;width:100%;max-width:68ch;min-height:176px;resize:vertical}
+.copy{background:var(--deep);padding:0 16px;margin-top:8px}
+footer{max-width:1240px;margin:0 auto;padding:40px 20px 48px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Christmas card maker</h1>
+  <p>Pick a song, put your friends' faces in the holes and press play. Then start tapping things on the card.</p>
+</header>
+<main>
+  <div class="stage">
+    <svg id="card" role="group" aria-label="The card"></svg>
+    <div class="bar">
+      <button class="go" id="play" type="button">Play</button>
+      <p id="hint">You hear a homemade beat at the song's tempo, not the record. Photos stay on this device.</p>
+    </div>
+  </div>
+  <aside>
+    <h2>Song</h2>
+    <fieldset class="songs" id="songs"><legend class="note" style="margin:0 0 6px">Ten Christmas songs</legend></fieldset>
+    <h2>Names</h2>
+    <div class="names">
+      <label for="to">To<input type="text" id="to" name="to" autocomplete="off" placeholder="Sam"></label>
+      <label for="from">From<input type="text" id="from" name="from" autocomplete="off" placeholder="Jo"></label>
+    </div>
+    <h2>Faces</h2>
+    <div class="faces" id="faces"></div>
+    <p class="note">Tap a hole or a circle to add a photo. Drag a face on the card to move it, and use the slider to zoom.</p>
+    <input type="file" id="file" accept="image/*" hidden>
+  </aside>
+</main>
+
+<section class="idea" id="idea" aria-live="polite"></section>
+
+<section class="make">
+  <h2>Make a real one</h2>
+  <p>This page only plays a homemade beat. The Claude skill makes the real thing: the card dances to the actual song from YouTube, and your photos get cropped to fit the holes. Claude can also put the card up on your own website.</p>
+  <ol>
+    <li>Download the skill: <a href="https://claff.co/cards/christmas-card.zip">christmas-card.zip</a>.</li>
+    <li>Add it to Claude: in claude.ai, open Settings, then Capabilities, then Skills, and upload the zip. In Claude Code, unzip it into <code>.claude/skills/</code>.</li>
+    <li>Send Claude the prompt below with your photos, and say who is who.</li>
+  </ol>
+  <label for="prompt" class="note" style="display:block;margin:0 0 6px">Prompt for the song you picked</label>
+  <textarea id="prompt" readonly></textarea>
+  <div><button class="copy" id="copy" type="button">Copy the prompt</button> <span id="copied" class="note" aria-live="polite"></span></div>
+</section>
+<footer>This page plays no recordings. Your browser makes each beat as it plays. Jingle Bells (1857) and Silent Night (1818) are public domain, so you hear their tunes too. Every other song belongs to its writers and label.</footer>
+
+<script src="songs.js"></script>
+<script src="music.js"></script>
+<script src="cards.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const KEY = 'card-maker-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const hot = window.claude && window.claude.hot;
+  const state = { song: saved.song || 'square', to: saved.to || '', from: saved.from || '', faces: saved.faces || [null, null, null] };
+  const params = new URLSearchParams(location.search);
+  if (params.get('song')) state.song = params.get('song');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const song = () => SONGS.find(s => s.id === state.song) || SONGS[0];
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { try { localStorage.setItem(KEY, JSON.stringify({ ...state, faces: [null, null, null] })); } catch (e2) { /* storage off */ } }
+  }
+
+  // The card
+  const card = Cards.mount($('card'), {
+    onHole: slot => choose(slot),
+    onFaceChange: (slot, f) => { state.faces[slot] = f; renderFaces(); save(); },
+    freeze: params.has('at') ? +params.get('at') : null
+  });
+
+  // Song list
+  $('songs').insertAdjacentHTML('beforeend', SONGS.map(s => `<label><input type="radio" name="song" value="${s.id}"><b>${esc(s.title)}</b><span>${esc(s.artist)}, ${s.year}, ${s.bpm} BPM</span></label>`).join(''));
+  $('songs').addEventListener('change', e => { if (e.target.name === 'song') pickSong(e.target.value); });
+
+  function pickSong(id) {
+    state.song = id; save();
+    const s = song();
+    for (const r of document.querySelectorAll('input[name=song]')) r.checked = r.value === id;
+    card.setSong(s); card.setNames(state.to, state.from);
+    state.faces.forEach((f, i) => card.setFace(i, f));
+    if (window.Music && Music.playing) Music.play(s);
+    renderIdea(); renderFaces(); renderPrompt();
+  }
+
+  function renderIdea() {
+    const s = song(), yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.ytq);
+    const secs = Object.keys(s.moves);
+    const moveText = m => m.split('+').join(' and ');
+    $('idea').innerHTML = `<div>
+        <h2>${esc(s.title)}</h2>
+        <p>${esc(s.idea)}</p>
+        <p>${esc(s.artist)}, ${s.year}. About ${s.bpm} BPM in ${esc(s.key)}${s.meter === 3 ? ', in three' : ''}.</p>
+        <h3>Syncing it to the real song</h3>
+        <p>${esc(s.real)} <a href="${yt}">Find it on YouTube</a>.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Tap actions</h3>
+        <ul>${s.taps.map(t => `<li><b>${esc(t.label)}.</b> ${esc(t.does)}</li>`).join('')}<li><b>Any performer.</b> They spin.</li></ul>
+        <h3>Moves by section</h3>
+        <ul>${secs.map(k => `<li><b>${esc(k[0].toUpperCase() + k.slice(1))}.</b> ${s.cast.map((c, i) => `${esc(c.role)}: ${esc(moveText(s.moves[k][i]))}`).join('; ')}.</li>`).join('')}</ul>
+      </div>`;
+  }
+
+  function renderPrompt() {
+    const s = song(), n = s.cast.length;
+    const roles = s.cast.map((c, i) => `${i + 1}. ${c.role}: [name]`).join('\n');
+    $('prompt').value = `Use the christmas-card skill. Make a card for ${state.to || '[their name]'} from ${state.from || '[your name]'} with "${s.title}" by ${s.artist}. Start from the ${s.id} template.\nCast (${n} faces, one photo each, in this order):\n${roles}\nAdd one tap action that only our group would get: [an inside joke].\nHost it on my site at /[path].`;
+  }
+
+  // Faces
+  const LABELS = ['Face 1', 'Face 2', 'Face 3'];
+  function whoFor(slot) {
+    const s = song(), n = s.cast.length, i = n === 3 ? [1, 0, 2].indexOf(slot) : slot;
+    return s.cast[i] ? s.cast[i].role : null;
+  }
+  function renderFaces() {
+    const html = state.faces.map((f, slot) => {
+      const who = whoFor(slot);
+      if (!who) return '';
+      return `<div class="face">
+        <button class="thumb" type="button" data-pick="${slot}" aria-label="${f ? 'Change' : 'Add'} the photo for ${esc(LABELS[slot])}, the ${esc(who.toLowerCase())}" ${f ? `style="background-image:url('${f.src}')"` : ''}>${f ? '' : 'their<br>face'}</button>
+        <div class="who">${esc(LABELS[slot])}<small>${esc(who)}</small>${f ? `<input type="range" min="60" max="300" value="${Math.round(f.s * 100)}" data-zoom="${slot}" aria-label="Zoom ${esc(LABELS[slot])}">` : ''}</div>
+        ${f ? `<button class="rm" type="button" data-rm="${slot}">Remove</button>` : ''}
+      </div>`;
+    }).join('');
+    $('faces').innerHTML = html;
+  }
+  $('faces').addEventListener('click', e => {
+    const p = e.target.closest('[data-pick]'), r = e.target.closest('[data-rm]');
+    if (p) choose(+p.dataset.pick);
+    if (r) { const i = +r.dataset.rm; state.faces[i] = null; card.setFace(i, null); renderFaces(); save(); }
+  });
+  $('faces').addEventListener('input', e => {
+    const z = e.target.closest('[data-zoom]'); if (!z) return;
+    const i = +z.dataset.zoom, f = state.faces[i]; f.s = +z.value / 100; card.setFace(i, f); save();
+  });
+  let pending = 0;
+  function choose(slot) { pending = slot; $('file').value = ''; $('file').click(); }
+  $('file').addEventListener('change', async () => {
+    const file = $('file').files[0]; if (!file) return;
+    try { const f = await prep(file); state.faces[pending] = f; card.setFace(pending, f); renderFaces(); save(); }
+    catch (e) { $('hint').textContent = 'That file did not open as a photo. Try a JPEG or PNG.'; }
+  });
+  // Shrink the photo to 360 px, and centre the face when the browser can find one
+  async function prep(file) {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 360 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    const f = { src: c.toDataURL('image/jpeg', .86), w, h, x: 0, y: 0, s: 1 };
+    if ('FaceDetector' in window) {
+      try {
+        const [d] = await new FaceDetector({ fastMode: true, maxDetectedFaces: 1 }).detect(c);
+        if (d) {
+          const b = d.boundingBox, base = Math.max(68 / w, 80 / h), u = 56 / b.width;
+          f.s = Math.max(.6, Math.min(4, u / base));
+          f.x = -(b.x + b.width / 2 - w / 2) * u; f.y = -(b.y + b.height / 2 - h / 2) * u + 2;
+        }
+      } catch (e) { /* no face found: keep it centred */ }
+    }
+    return f;
+  }
+
+  // Names
+  for (const id of ['to', 'from']) {
+    $(id).value = state[id];
+    $(id).addEventListener('input', () => { state[id] = $(id).value; card.setNames(state.to, state.from); renderPrompt(); save(); });
+  }
+
+  // Play
+  function setPlaying(on) {
+    if (on) Music.play(song()); else Music.stop();
+    $('play').textContent = on ? 'Pause' : 'Play';
+    $('play').setAttribute('aria-pressed', on);
+  }
+  $('play').addEventListener('click', () => setPlaying(!Music.playing));
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && !e.target.closest('input,textarea,button,[data-tap],[data-hole],label')) { e.preventDefault(); setPlaying(!Music.playing); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && Music.playing) setPlaying(false); });
+
+  // Copy
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('prompt').value); $('copied').textContent = 'Copied.'; }
+    catch (e) { $('prompt').select(); $('copied').textContent = 'Select all and copy it.'; }
+  });
+
+  pickSong(state.song);
+  window.cardMaker = { card, pickSong, setPlaying };
+  if (hot) {
+    hot.snapshot(() => ({ song: state.song, to: state.to, from: state.from }));
+    if (hot.ready) hot.ready(d => { if (d && d.song) { state.to = d.to || ''; state.from = d.from || ''; $('to').value = state.to; $('from').value = state.from; pickSong(d.song); } });
+  }
+}
+</script>
+</body>
+</html>

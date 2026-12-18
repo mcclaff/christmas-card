@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="Press play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- A real card: the fairground board from the card maker, with faces baked in and moves
+     synced to the real recording on YouTube. scripts/build.py fills in the engine and CARD. -->
+<style>
+:root{color-scheme:dark;--bg:#14382a;--ink:#fff3dc;--mute:#bcd0c0;--acc:#f4c84f;--deep:#0e2a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.stage{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 12px 16px}
+#card{display:block;width:min(100%,calc((100svh - 104px) * 4 / 3),1120px);height:auto;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#card .ph{touch-action:none}
+#card [data-tap],#card [data-hole],#card .perf{cursor:pointer}
+#card :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+.bar p{margin:0;color:var(--mute);font-size:15px}
+button{font:inherit;border:0;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#2a1215;font-weight:700;font-size:18px;padding:0 26px;min-width:120px}
+.below{max-width:480px;margin:0 auto;padding:calc(100lvh - 100svh + 40px) 16px 48px;text-align:center}
+#player{width:min(100%,356px);height:200px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+#player iframe{display:block;border:0;width:100%;height:100%}
+#player[hidden],#vhint[hidden]{display:none}
+.below p{color:var(--mute);font-size:15px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<section class="stage">
+  <svg id="card" role="group" aria-label="The card"></svg>
+  <div class="bar">
+    <button class="go" id="play" type="button" aria-pressed="false">Play</button>
+    <p id="hint">Press play, then tap things on the card.</p>
+  </div>
+</section>
+<section class="below">
+  <div id="player"><div id="embed"></div></div>
+  <p id="vhint">The song plays from this video. If the card stays still, press play on the video.</p>
+  <p id="credit"></p>
+</section>
+<script>/*ENGINE*/</script>
+<script>
+const CARD = /*CARD*/{}/*END*/;
+{
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const base = SONGS.find(s => s.id === CARD.song) || SONGS[0];
+  const song = Object.assign({}, base, CARD.songPatch || {});
+  const spb = 60 / (CARD.bpm || song.bpm), off = CARD.offset || 0, secs = CARD.sections || null;
+
+  // Where the song is at t seconds of the recording, in the engine's terms
+  function at(t) {
+    const beat = (t - off) / spb;
+    if (beat < 0) {
+      const b = Math.max(0, t) / spb;
+      return { beat: b, bar: Math.floor(b / song.meter), inBar: b % song.meter, sec: secs ? secs[0][1] : song.form[0].n, secBar: 0, first: true };
+    }
+    const bar = Math.floor(beat / song.meter), inBar = beat - bar * song.meter;
+    if (secs) {
+      let i = 0; while (i + 1 < secs.length && secs[i + 1][0] <= t) i++;
+      const sb = Math.max(0, Math.floor((t - Math.max(secs[i][0], off)) / spb / song.meter));
+      return { beat, bar, inBar, sec: secs[i][1], secBar: sb, first: sb === 0 };
+    }
+    const total = song.form.reduce((a, f) => a + f.bars, 0);
+    let rem = bar % total;
+    for (const f of song.form) { if (rem < f.bars) return { beat, bar, inBar, sec: f.n, secBar: rem, first: rem === 0 }; rem -= f.bars; }
+  }
+
+  // demo: the YouTube clock runs silently (for tests). synth: the stand-in beat from music.js.
+  const test = params.has('demo') || params.has('at');
+  let mode = test ? 'demo' : CARD.video ? 'yt' : 'synth';
+  const yt = (CARD.video || test) ? musicClock({ videoId: CARD.video, embedEl: $('embed'), onChange }) : null;
+  if (!CARD.video) { $('player').hidden = true; $('vhint').hidden = true; }
+
+  const card = Cards.mount($('card'), {
+    clock: () => {
+      if (mode === 'synth') return Music.playing ? Music.pos() : null;
+      if (!yt || !(yt.st.playing || yt.st.frozen != null)) return null;
+      return at(yt.now() / 1000);
+    }
+  });
+  card.setSong(song);
+  const to = (params.get('to') || CARD.to || '').slice(0, 40), from = (params.get('from') || CARD.from || '').slice(0, 60);
+  card.setNames(to, from, params.has('to') ? '' : CARD.greeting);
+  (CARD.faces || []).forEach((f, i) => { if (f) card.setFace(song.cast.length === 3 ? [1, 0, 2][i] : i, f); });
+  card.setJoke(CARD.joke);
+  if (to) document.title = CARD.greeting || `Merry Christmas, ${to}!`;
+  $('credit').textContent = `Song: ${song.title} by ${song.artist}.`;
+
+  function setBtn(on) { $('play').textContent = on ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', on); }
+  function onChange(playing, why) {
+    if (why === 'local' && !test) {
+      mode = 'synth'; $('player').hidden = true; $('vhint').hidden = true;
+      $('hint').textContent = 'The video did not load, so the card plays a stand-in beat.';
+    }
+    if (why === 'ready') { if (Music.playing) Music.stop(); mode = 'yt'; $('player').hidden = false; $('vhint').hidden = false; $('hint').textContent = 'Press play, then tap things on the card.'; }
+    if (why === 'blocked') { $('hint').textContent = 'Press play on the video below.'; $('player').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (mode !== 'synth') setBtn(playing);
+  }
+  function toggle() {
+    Music.unlock();
+    if (mode === 'synth') { if (Music.playing) Music.stop(); else Music.play(song); setBtn(Music.playing); return; }
+    if (mode === 'yt' && !yt.st.ready) { $('hint').textContent = 'The video is still loading. Try again in a moment.'; return; }
+    yt.toggle();
+  }
+  $('play').addEventListener('click', toggle);
+  addEventListener('keydown', e => {
+    if (e.key === ' ' && !e.target.closest('input,textarea,button,a,[data-tap],[data-hole]')) { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'synth' && Music.playing) { Music.stop(); setBtn(false); } });
+  window.realCard = { card, at, song };
+}
+</script>
+</body>
+</html>
